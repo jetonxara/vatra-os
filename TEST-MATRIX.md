@@ -14,7 +14,7 @@ Reported: in an installed Vatra, Terminal opened as a dark window without a prom
 | The same window after Settings was closed | prompt, cursor and title were there |
 | Editor as a control, scancodes `h` `i` | the text arrived |
 | Terminal: `uname -a`, `ls`, `false`, `echo $?` | all right, status 1 shown |
-| Keys simulated by a program in Windows | do not reach the guest at all, also not the Editor. That is between Windows and VirtualBox, not in Vatra. A real keyboard is not affected |
+| Keys simulated by a program in Windows | do not reach the guest at all, also not the Editor. That is between Windows and VirtualBox, not in Vatra. Later the same day the real keyboard did not reach Vatra either, while the on-screen keyboard did. After saving the machine and starting it again from VirtualBox it worked. The cause was not found |
 
 **In QEMU, with real key events**, script `tests/w9.py`:
 
