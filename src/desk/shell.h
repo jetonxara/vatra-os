@@ -19,7 +19,7 @@ static void set_small(struct window *v, bool on) {
 	if (on) { if (d.focus[v->space] == v) d.focus[v->space] = latest(v->space, v); if (v->active) { v->active = false; be_active(v, false); } if (v->space == d.now) focus(d.focus[d.now]); }
 	else { v->cx = v->x; v->cy = v->y + (o.motion ? px(30) : 0); d.focus[v->space] = v; } arrange(v->space); d.moving = true; redraw();
 }
-static void bring(struct window *v) { if (!v || !v->mapped) return; if (v->space != d.now) go_space(v->space); set_small(v, false); focus(v); redraw(); }
+static void bring(struct window *v) { if (!v || !v->mapped) return; sheet_close(); if (v->space != d.now) go_space(v->space); set_small(v, false); focus(v); redraw(); }
 static void set_large(struct window *v, bool on) { if (!v || v->large == on || v->full) return; v->large = on; if (v->xw) wlr_xwayland_surface_set_maximized(v->xw, on); else wlr_xdg_toplevel_set_maximized(v->top, on); arrange(v->space); focus(v); }
 static void snap(struct window *v, int side) { if (!v || v->full) return; if (v->large) set_large(v, false); if (!floats(v)) v->floating = true; if (!v->before.width) v->before = v->f.width ? v->f : (struct wlr_box){v->x, v->y, v->w, v->h}; v->f = snap_box(side); v->sized = true; arrange(v->space); focus(v); }
 static void show_desktop(void) { struct window *v; bool any = false; wl_list_for_each(v, &d.windows, link) any |= here(v, d.now); if (any) { wl_list_for_each(v, &d.windows, link) { v->hid = here(v, d.now); if (v->hid) set_small(v, true); } } else { struct window *last = NULL; wl_list_for_each(v, &d.windows, link) if (v->mapped && v->small && v->hid && v->space == d.now) { v->hid = false; set_small(v, false); if (!last || v->used > last->used) last = v; } if (last) focus(last); } }

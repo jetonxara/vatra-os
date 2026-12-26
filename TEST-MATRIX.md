@@ -1,5 +1,51 @@
 # What was tested on 0.7
 
+## Update 4: the empty terminal
+
+Reported: in an installed Vatra, Terminal opened as a dark window without a prompt, and typing did nothing.
+
+**What it was.** Not the terminal, its letters, its settings or the shell. Settings was open. The new window lay under it with its first line covered, and the keyboard stayed with Settings.
+
+**Seen on the real machine** (VirtualBox 7.2, installed update 3, scancodes from the on-screen keyboard of VirtualBox):
+
+| | Result with update 3 |
+|---|---|
+| Terminal opened from the bar with Settings open | **fault seen**: no prompt, no letters |
+| The same window after Settings was closed | prompt, cursor and title were there |
+| Editor as a control, scancodes `h` `i` | the text arrived |
+| Terminal: `uname -a`, `ls`, `false`, `echo $?` | all right, status 1 shown |
+| Keys simulated by a program in Windows | do not reach the guest at all, also not the Editor. That is between Windows and VirtualBox, not in Vatra. A real keyboard is not affected |
+
+**In QEMU, with real key events**, script `tests/w9.py`:
+
+| | Update 3, ISO | Update 4, ISO | Update 4, new disk |
+|---|---|---|---|
+| Terminal: `uname -a`, `ls /`, status 0 | passed | passed | passed |
+| A failing command gives status 1 | passed | passed | passed |
+| bash runs, interactive, in foot | passed | passed | passed |
+| Settings open, Terminal from the bar | **failed** | passed | passed |
+| Settings open, Super Enter | **failed** | passed | passed |
+| Settings open, Editor from the bar | **failed** | passed | passed |
+| Settings open, click into a window | **failed** | passed | passed |
+| Settings open, a running program from the bar | **failed** | not judged, see below | passed |
+| Settings itself still takes keys | passed | passed | passed |
+| The bar marks the right window, 3 checks | 2 of 3 | passed | passed |
+
+Not judged: the script itself pressed Escape in the terminal before typing. It was corrected before the last column. Terminal was also opened 48 times in all four styles with Settings closed, on update 3 and on an older disk: a prompt every time.
+
+| Installing, updating, packages | Result |
+|---|---|
+| New installation from the ISO, start from its own disk | passed |
+| ISO and disk, BIOS and UEFI | all four reach the desktop |
+| Update 3 to 4 on a disk with a password, theme, accent, a file and a remembered fact | all kept |
+| Changed update list, damaged package | both refused, nothing changed |
+| `orb update`, `find`, `add`, `info`, `list`, `remove`, unknown name (packages `hello`, `cowsay`, `jq`) | passed |
+| Added program after a restart, `orb history`, `orb check` | passed |
+| `orb back --now` | passed. It restarts into the older state, so what is open closes |
+| Windows, X11 and GTK, files and editor once more (w1, w4, w5, w6) | passed |
+
+**Not done:** update 4 on the real VirtualBox machine. The language model, sound and shared folders were not touched and not tested again.
+
 ## Update 2
 
 | | How | Result |

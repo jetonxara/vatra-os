@@ -4,7 +4,9 @@ A small Linux system with its own init, its own package system and its own deskt
 
 ![Vatra with the style Dock](design/screens/style-dock.png)
 
-**Get it:** [the latest release](https://github.com/jetonxara/vatra-os/releases/latest) has the ISO. It is made for a virtual machine, and it has not been tried on real hardware yet.
+**Status:** beta. There is no download yet. It will be under [Releases](https://github.com/jetonxara/vatra-os/releases) once the last build has been checked. It is made for a virtual machine, and it has not been tried on real hardware.
+
+**Licence:** none yet. You can read the code, but it is not open source until a licence stands here.
 
 | | |
 |---|---|

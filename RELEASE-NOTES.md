@@ -1,5 +1,13 @@
 # Vatra OS 0.7
 
+## Update 4
+
+**Repaired**
+
+- A program that was opened while Settings was open came up underneath it, and the keyboard stayed with Settings. A terminal then looked empty and took no keys, because its first line was covered. Now Settings closes as soon as a window opens, is called from the bar or is clicked.
+- The bar went on marking the program from before after a click into another window.
+- The icons of Notes, Calendar and Signs were not drawn to the end.
+
 ## Update 3
 
 **Styles.** Settings, Style changes the whole desktop with one click: Vatra as it was, Dock (a slim bar with a dock below, whose signs grow under the mouse), Centred (programs in the middle of a bar at the bottom) and Island (a bar that floats). Every part can also be changed by itself: height and shape of the bar, how solid it is, the side and the drawing of the window buttons, round corners, shadows, height of the titles, the launcher at the side or in the middle, size and hiding of the dock, and four tones for the surfaces. A mix of one's own can be kept, put into a file and used on another computer.

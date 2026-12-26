@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turns the sources and the chosen Ubuntu 24.04 programs into Vatra packages, a first generation and a bootable ISO."""
 import os, re, shutil, subprocess as sp, sys, glob, time, hashlib
-O = '/home/claude/orbit'; S = O + '/src'; B = O + '/out'; VER = '0.7'; UPDATE = 3  # 0.7 stays 0.7. Every build that goes out to people gets the next number here, and notes in update-notes.txt
+O = '/home/claude/orbit'; S = O + '/src'; B = O + '/out'; VER = '0.7'; UPDATE = 4  # 0.7 stays 0.7. Every build that goes out to people gets the next number here, and notes in update-notes.txt
 CORE = S + '/core/target/x86_64-unknown-linux-gnu/release'
 run = lambda *a, **k: sp.run(a, check=True, **k)
 got = lambda *a: sp.run(a, capture_output=True, text=True).stdout

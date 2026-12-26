@@ -407,16 +407,16 @@ static void draw_task(cairo_t *cr, int i, double x, double w) {
 
 /* ---------- windows ---------- */
 static void focus(struct window *v) {
-	struct window *q; if (v && !v->mapped) v = NULL;
+	struct window *q; if (v && !v->mapped) v = NULL; bool turn = o.bar_title || !v || !v->active; // the bar marks the program that has the keyboard
 	wl_list_for_each(q, &d.windows, link) if (q->mapped && q->active && q != v) { q->active = false; be_active(q, false); draw_head(q); }
-	if (!v) { wlr_seat_keyboard_notify_clear_focus(d.seat); if (o.bar_title) draw_bar(); return; }
+	if (!v) { wlr_seat_keyboard_notify_clear_focus(d.seat); draw_bar(); return; }
 	d.focus[v->space] = v; v->used = seconds(); if (v->small) { set_small(v, false); return; }
 	if (!v->active) { v->active = true; be_active(v, true); draw_head(v); }
 	if (floats(v) || v->full || v->large || d.how[v->space] == ONE) { wlr_scene_node_raise_to_top(&v->tree->node); wl_list_for_each(q, &d.windows, link) if (q != v && q->mapped && q->floating && q->space == v->space && !v->floating && d.how[v->space] != FREE && !v->full && !v->large) wlr_scene_node_raise_to_top(&q->tree->node); }
 	else wl_list_for_each(q, &d.windows, link) if (q->mapped && q->floating && q->space == v->space) wlr_scene_node_raise_to_top(&q->tree->node); // a floating window is never behind the tiled ones
 	struct wlr_keyboard *k = wlr_seat_get_keyboard(d.seat); struct wlr_surface *s = surface(v); if (!s || d.locked) return;
 	if (k) wlr_seat_keyboard_notify_enter(d.seat, s, k->keycodes, k->num_keycodes, &k->modifiers); else wlr_seat_keyboard_notify_enter(d.seat, s, NULL, 0, NULL);
-	if (o.bar_title) draw_bar();
+	if (turn) draw_bar();
 }
 static void shade_place(struct window *v);
 static void place(struct window *v, int x, int y, int w, int h) {
@@ -475,7 +475,7 @@ static void on_map(struct wl_listener *l, void *data) {
 	if (o.small && !v->xw && v->top->app_id) { static const char *const tools[] = {"calc", "monitor", "help", "zone", "tool", "ask"}; if (!strncmp(v->top->app_id, "vatra-", 6)) for (int i = 0; i < 6; i++) if (!strcmp(v->top->app_id + 6, tools[i])) v->floating = true; }
 	if (v->floating) { size_of(v, &g); int hh = head_of(v); v->f = (struct wlr_box){(d.w - g.width) / 2, fmax(TOP, (d.h - g.height - hh) / 2), g.width, g.height + hh}; }
 	wlr_scene_node_reparent(&v->tree->node, d.space[v->space]); arrange(v->space); v->cx = v->x; v->cy = v->y + (o.motion ? px(26) : 0); wlr_scene_node_set_position(&v->tree->node, v->cx, v->cy); wlr_scene_node_set_enabled(&v->tree->node, true);
-	{ struct entry *e = app_of(v); if (!e) { load_apps_quietly(); } } focus(v); d.moving = true; redraw();
+	{ struct entry *e = app_of(v); if (!e) { load_apps_quietly(); } } sheet_close(); focus(v); d.moving = true; redraw(); // Settings would cover the new window and keep the keyboard
 }
 static void pointer_here(void);
 static void on_unmap(struct wl_listener *l, void *data) {
@@ -647,7 +647,7 @@ static void on_button(struct wl_listener *l, void *data) {
 	if (on == ON_NOTHING) { if (e->button == BTN_LEFT && on_divider(X, Y)) { d.hold = HOLD_DIVIDER; return; } if (e->button == BTN_RIGHT) desk_menu(X, Y); return; }
 	if (on == ON_BAR) { bar_click(sx, e->button, X); return; } if (on == ON_DOCK) { dock_click(sx, e->button, X); return; }
 	if (on == ON_PANEL) { if (sy > 88 && sy < 126 && !d.query[0]) { for (int i = 0; i < cat_n; i++) if (sx >= cat_x[i] && sx < cat_x[i + 1]) { d.cat = i; search(); draw_panel(); redraw(); } return; } if (sy >= LTOP && d.pick < d.count) { int i = d.top + (int)floor((sy - LTOP) / LROW); if (i < d.count) { d.pick = i; if (e->button == BTN_RIGHT) { if (*d.hits[i]->id) app_menu(d.hits[i]->id, X, Y); } else panel_run(); redraw(); } } return; }
-	if (v) { focus(v);
+	if (v) { if (on == ON_WINDOW) sheet_close(); focus(v);
 		if (e->button == BTN_RIGHT && on == ON_MAX) { board_show(v, X, v->y + HEAD + 2); return; } if (e->button == BTN_RIGHT && on != ON_WINDOW) { window_menu(v, X, Y); return; }
 		if (on == ON_CLOSE) { ask_close(v); return; } if (on == ON_MIN) { set_small(v, true); return; } if (on == ON_MAX) { set_large(v, !v->large); return; }
 		if (on == ON_HEAD) { if (e->button == BTN_LEFT) { if (e->time_msec - d.clicked < 350) { d.clicked = 0; set_large(v, !v->large); return; } d.clicked = e->time_msec; hold(v, HOLD_MOVE, 0); } else if (e->button == BTN_MIDDLE) ask_close(v); return; } }
