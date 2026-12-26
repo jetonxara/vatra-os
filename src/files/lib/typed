@@ -1,0 +1,6 @@
+#!/bin/bash
+# A terminal with a line already typed. It only runs when the person presses Enter
+. /etc/bash.bashrc 2>/dev/null; . ~/.bashrc 2>/dev/null
+cd ~; printf '\e[2mChange it if you like, then press Enter.\e[0m\n'
+if IFS= read -r -e -i "$1" -p $'\001\e[33m\002› \001\e[0m\002' c && [ -n "$c" ]; then history -s -- "$c"; eval "$c"; fi
+exec bash

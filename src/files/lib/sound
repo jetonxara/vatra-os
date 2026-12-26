@@ -1,0 +1,13 @@
+#!/bin/sh
+# A sound card wakes up silent. The first time one is seen it gets a middle volume, after that it keeps what the person chose
+(
+	n=0; until pactl info >/dev/null 2>&1 || [ $n -gt 60 ]; do n=$((n + 1)); sleep .25; done
+	mkdir -p "$HOME/.config/orbit/cards"
+	pactl list short sinks | while read -r _ s _; do
+		[ -e "$HOME/.config/orbit/cards/$s" ] || { pactl set-sink-volume "$s" 70% && pactl set-sink-mute "$s" 0 && : > "$HOME/.config/orbit/cards/$s"; }
+	done
+	# The desktop may come later than the sound. Without this it would believe there is none
+	n=0; until [ -p "$XDG_RUNTIME_DIR/orbit-say" ] && [ -e "$XDG_RUNTIME_DIR/orbit-ready" ] || [ $n -gt 80 ]; do n=$((n + 1)); sleep .25; done
+	v=$(pactl get-sink-volume @DEFAULT_SINK@ | grep -o '[0-9]*%' | head -1); [ -n "$v" ] && timeout 3 sh -c "echo sound ${v%\%} > '$XDG_RUNTIME_DIR/orbit-say'"
+) &
+exec /usr/bin/pulseaudio --daemonize=no --exit-idle-time=-1 --log-target=stderr

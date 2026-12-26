@@ -1,0 +1,6 @@
+Whole styles for the desktop with one click: a dock, a centred bar, a floating bar. Every part can be changed, and your own mix kept as a file.
+Ask learns: from right and wrong, from what you teach it, and from the help of your programs. You can see and delete all of it.
+A page for security: a firewall that is on from the start, programs in a box, an encrypted private folder, and a check.
+A calendar with reminders that survive a restart, notes, emoji, drawing on pictures, a look inside files with Space, copies of your files.
+Pictures of the windows over the bar and in Alt Tab, a board of places for windows, corners of the screen, quiet hours, shortcuts as in Windows or macOS.
+The terminal searches its history while you type. The start is faster.

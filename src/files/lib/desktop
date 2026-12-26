@@ -1,0 +1,9 @@
+#!/bin/sh
+rm -f "$XDG_RUNTIME_DIR/orbit-ready"
+for d in Documents Downloads Pictures Music Videos; do [ -d "$HOME/$d" ] || mkdir "$HOME/$d"; rm -f "$HOME/$d/.keep"; done
+export XCURSOR_THEME=Adwaita XCURSOR_SIZE=24 XKB_DEFAULT_LAYOUT="$(cat /etc/orbit/keyboard 2>/dev/null || echo us)"
+# The processor draws. Who has a real graphics driver can try: sudo touch /etc/orbit/use-gpu
+[ -e /etc/orbit/use-gpu ] || export WLR_RENDERER=pixman
+export WLR_NO_HARDWARE_CURSORS=$(grep -qE 'virtio|vbox|vmw|bochs|qxl' /sys/class/drm/card0/device/uevent 2>/dev/null && echo 1 || echo 0)
+(vatra look &)
+exec orbit-desk

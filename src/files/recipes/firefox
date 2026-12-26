@@ -1,0 +1,34 @@
+#!/bin/sh
+# Makes a Vatra package from the Firefox that Mozilla publishes. Called by: orb add firefox
+# Leaves one .orb file in the current folder.
+set -e
+say() { [ -n "$ORB_PLAIN" ] && echo "say $*" || echo "  $*" >&2; }
+stop() { echo "$*" > why; say "$*"; exit 1; }
+get() { curl -fL --proto '=https' --retry 3 --connect-timeout 20 "$@"; }
+v=$(get -s https://product-details.mozilla.org/1.0/firefox_versions.json | grep -o '"LATEST_FIREFOX_VERSION": *"[0-9.]*"' | grep -o '[0-9.]*"$' | tr -d '"')
+[ -n "$v" ] || stop "Mozilla could not be reached"
+[ "$1" = version ] && { echo "$v"; exit 0; }
+u=https://archive.mozilla.org/pub/firefox/releases/$v; f=linux-x86_64/en-US/firefox-$v.tar.xz
+say "Firefox $v from Mozilla"
+want=$(get -s "$u/SHA256SUMS" | grep " $f\$" | cut -d' ' -f1)
+[ ${#want} -eq 64 ] || stop "Mozilla's fingerprint for this file was not found"
+if [ -n "$ORB_PLAIN" ]; then get -# -o firefox.tar.xz "$u/$f" 2>&1 | tr '\r' '\n' | sed -un 's/.* \([0-9]*\)\.[0-9]%.*/progress \1 1 1 Firefox/p' | uniq; [ -s firefox.tar.xz ] || stop "The download did not work"; else get --progress-bar -o firefox.tar.xz "$u/$f" || stop "The download did not work"; fi
+[ "$(sha256sum firefox.tar.xz | cut -d' ' -f1)" = "$want" ] || stop "The download does not match Mozilla's fingerprint"
+say "fingerprint is right, packing. This takes a minute"
+mkdir -p p/opt p/usr/bin p/usr/share/orbit/apps
+tar xJf firefox.tar.xz -C p/opt --no-same-owner; rm firefox.tar.xz
+mkdir -p p/opt/firefox/distribution
+# The system is read-only, so Firefox is renewed with: orb add firefox
+echo '{ "policies": { "DisableAppUpdate": true, "DontCheckDefaultBrowser": true, "DisableTelemetry": true } }' > p/opt/firefox/distribution/policies.json
+cat > p/usr/bin/firefox <<'X'
+#!/bin/sh
+export MOZ_ENABLE_WAYLAND=1 GDK_BACKEND=wayland NO_AT_BRIDGE=1 GTK_USE_PORTAL=0
+exec /opt/firefox/firefox "$@"
+X
+chmod 755 p/usr/bin/firefox
+printf 'name Firefox\nnote the web\nid firefox\nicon firefox\ncats Network;\nrun firefox\n' > p/usr/share/orbit/apps/15-firefox
+for i in 32 48 64 128; do [ -f p/opt/firefox/browser/chrome/icons/default/default$i.png ] && mkdir -p p/usr/share/icons/hicolor/${i}x$i/apps && cp p/opt/firefox/browser/chrome/icons/default/default$i.png p/usr/share/icons/hicolor/${i}x$i/apps/firefox.png; done
+mkdir -p p/usr/share/applications
+printf '[Desktop Entry]\nType=Application\nName=Firefox\nIcon=firefox\nExec=firefox %%u\nCategories=Network;\nMimeType=text/html;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;application/pdf;image/svg+xml;image/webp;image/gif;\n' > p/usr/share/applications/firefox.desktop
+ORB_LEVEL=6 orb pack p firefox "$v" >&2
+rm -r p

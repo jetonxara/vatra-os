@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Images
+Exec=vatra view %f
+MimeType=image/png;image/jpeg;
+NoDisplay=true

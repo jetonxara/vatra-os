@@ -1,0 +1,18 @@
+from base3 import *
+d=fresh(); d.say('layouts 4')
+def win(c,n,w=2.8,keys=()):
+    d.go('vatra '+c,w)
+    for k in keys: k(); time.sleep(.7)
+    d.pic(n)
+def q(): d.user('pkill -x vatra; true'); time.sleep(.6)
+d.user("vatra days add dentist tomorrow at 15:00; vatra days add 'call Ana today at 23:50'; vatra days add birthday of Drita on 3 January; vatra days list")
+win('days','n1'); q()
+win('notes','n2',2.8,[lambda:d.type('Shopping\nbread and milk')]); q()
+win('checkup','n3',14); q(); win('checkup safety','n4',30); q()
+win('copies','n5'); q(); win('firewall','n6'); q()
+win('boxes','n7'); q(); win('vault','n8'); q(); win('style','n9'); q()
+win('ask how do i see hidden files','n10',3); q(); win('ask --learned','n11'); q()
+d.user('cp /usr/share/orbit/walls/Hearth.png ~/Pictures/; echo hi > ~/Documents/x.txt'); win('view --draw ~/Pictures/Hearth.png','n12',3); q()
+d.go('vatra files ~/Pictures',2.5); d.key('down'); d.key('spc'); time.sleep(1.2); d.pic('n13'); d.key('spc'); q()
+d.click(1190,20); time.sleep(1.2); d.pic('n14'); d.key('esc')
+print(d.sh('cat /run/user/1000/log')); d.stop(); d.sheet('u3.jpg',3,800)

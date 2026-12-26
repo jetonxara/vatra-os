@@ -1,0 +1,4 @@
+# Programs talk to each other over this
+run /usr/bin/dbus-daemon --session --nofork --nopidfile --address=unix:path=/run/user/1000/bus
+user orbit
+ready /run/user/1000/bus

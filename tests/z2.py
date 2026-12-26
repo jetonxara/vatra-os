@@ -1,0 +1,3 @@
+from g import *
+A=['-device','ahci,id=h','-drive','if=none,id=a,format=raw,file=/tmp/old.img','-device','ide-hd,drive=a,bus=h.0','-kernel','out/iso/boot/orbit','-initrd','out/iso/boot/first','-append','console=ttyS0 loglevel=4 orbit.serial orbit.disk']
+d=D(A,mem='3G',disk=False); d.go('vatra store history',3); d.click(1196,382); time.sleep(1.2); d.click(828,473); time.sleep(25); d.sh('true'); r=d.sh('cat /etc/os-release'); check('timeline jump to 0.6','0.6' in r,r); d.sh('orb use 2 --now',5); time.sleep(20); d.sh('true'); r=d.sh('cat /etc/os-release'); check('and forward to 0.7','0.7' in r,r); d.stop()

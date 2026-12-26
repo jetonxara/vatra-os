@@ -1,0 +1,6 @@
+name Store
+note find, get and renew programs
+id vatra-store
+icon store
+cats System;
+run vatra store

@@ -1,0 +1,6 @@
+funksioni katror(n):
+    kthe n * n
+
+për i në rangu(1, 5):
+    printo(i, katror(i))
+printo("x")

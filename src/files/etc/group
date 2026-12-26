@@ -1,0 +1,17 @@
+root:x:0:
+tty:x:5:orbit
+disk:x:6:
+kmem:x:15:
+dialout:x:20:
+cdrom:x:24:
+tape:x:26:
+audio:x:29:orbit
+video:x:44:orbit
+kvm:x:101:
+render:x:102:orbit
+input:x:103:orbit
+sgx:x:104:
+lp:x:7:
+wheel:x:10:orbit
+orbit:x:1000:
+nogroup:x:65534:

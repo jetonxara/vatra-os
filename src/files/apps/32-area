@@ -1,0 +1,6 @@
+name Picture of the screen
+note draw a frame around what you want
+id vatra-area
+icon camera
+cats Graphics;
+run :area

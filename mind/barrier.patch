@@ -1,0 +1,5 @@
+In ggml/src/ggml-cpu/ggml-cpu.c, ggml_barrier(), the waiting loop becomes:
+    for (int spun = 0; atomic_load_explicit(&tp->n_barrier_passed, memory_order_relaxed) == n_passed; ) {
+        if (++spun < 400) ggml_thread_cpu_relax(); else sched_yield();
+    }
+In a virtual machine the thread that is waited for may need the processor.

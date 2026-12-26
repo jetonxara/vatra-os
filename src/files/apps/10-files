@@ -1,0 +1,6 @@
+name Files
+note folders, disks and the trash
+id vatra-files
+icon files
+cats System;Office;
+run vatra files

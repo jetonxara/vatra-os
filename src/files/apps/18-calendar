@@ -1,0 +1,6 @@
+name Calendar
+note days, reminders, birthdays
+id vatra-days
+icon days
+cats Office;
+run vatra days

@@ -1,0 +1,6 @@
+name Signs
+note emoji, arrows, money, letters
+id vatra-signs
+icon signs
+cats Office;
+run vatra signs

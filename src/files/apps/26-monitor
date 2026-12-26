@@ -1,0 +1,6 @@
+name Monitor
+note processor, memory, programs
+id vatra-monitor
+icon monitor
+cats System;
+run vatra monitor

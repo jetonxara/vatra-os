@@ -1,0 +1,26 @@
+#!/bin/bash
+# Looks for what is wrong, and says what helps. Each line: ok|note|bad, what, how it is, a word for the button, its command
+l() { printf '%s\t%s\t%s\t%s\t%s\n' "$1" "$2" "$3" "$4" "$5"; }
+# network, from the inside to the outside
+card=$(for c in /sys/class/net/*; do n=${c##*/}; [ "$n" = lo ] && continue; [ -e "$c/device" ] && echo "$n"; done | head -1)
+if [ -z "$card" ]; then l bad "Network card" "None was found. In VirtualBox: Settings, Network, Enable Network Adapter"; else
+  a=$(ip -4 -o addr show "$card" 2>/dev/null | awk '{print $4; exit}'); g=$(ip route 2>/dev/null | awk '/^default/{print $3; exit}')
+  if [ "$(cat /sys/class/net/$card/carrier 2>/dev/null)" != 1 ]; then l bad "Network cable" "Nothing is connected to $card" "Open Network" ":settings 7"
+  elif [ -z "$a" ]; then l bad "Address on the network" "$card has none" "Ask again" "vatra do 'Restart the network' orb restart network"
+  else l ok "Address on the network" "$a"
+    if [ -z "$g" ]; then l bad "Way out" "The network gave no router" "Ask again" "vatra do 'Restart the network' orb restart network"; else
+      if h=$(curl -sIm 8 http://archive.ubuntu.com/ubuntu/ 2>/dev/null) && [ -n "$h" ]; then l ok "Internet" "it answers"
+        d=$(printf '%s' "$h" | tr -d '\r' | sed -n 's/^[Dd]ate: //p' | head -1); if [ -n "$d" ] && t=$(date -d "$d" +%s 2>/dev/null); then o=$(( $(date +%s) - t )); o=${o#-}; if [ "$o" -gt 90 ]; then l bad "Clock" "wrong by $((o / 60)) minutes. Secure pages will not open like this" "Set it" "vatra do 'Set the clock' orb set clock net"; else l ok "Clock" "right"; fi; fi
+      elif curl -sIm 6 http://1.1.1.1/ >/dev/null 2>&1; then l bad "Names on the internet" "The internet is there, but no name is found" "Name servers" "vatra network"
+      else l bad "Internet" "The router is there, but nothing behind it answers" "Ask again" "vatra do 'Restart the network' orb restart network"; fi; fi; fi; fi
+# room
+set -- $(df -Pk /run/orbit/data 2>/dev/null | awk 'NR==2{print $4, $5+0}'); f=${1:-0}; if grep -q ' /run/orbit/data tmpfs' /proc/mounts; then l note "Keeping your files" "Vatra runs from the ISO. All is gone after turning off" "Install" "vatra install"; elif [ "$f" -lt 1000000 ]; then l bad "Room on the disk" "only $((f / 1024)) MB free" "Clean up" "vatra do 'Clean up' orb clean"; else l ok "Room on the disk" "$(df -hP /run/orbit/data | awk 'NR==2{print $4 " free"}')"; fi
+m=$(awk '/MemTotal/{t=$2}/MemAvailable/{a=$2}END{printf "%d %d", a*100/t, a/1024}' /proc/meminfo); [ "${m% *}" -lt 8 ] && l bad "Memory" "only ${m#* } MB free" "Open Monitor" "vatra monitor" || l ok "Memory" "${m#* } MB free"
+# the system
+s=$(orb services 2>/dev/null | awk '$2=="failed"||$2=="waiting"{printf "%s ", $1}'); [ -n "$s" ] && l bad "Services" "not running: $s" "Open Services" "vatra services" || l ok "Services" "all of them run"
+if c=$(orb check 2>&1); then l ok "Files of the system" "every package is as it was made"; else l bad "Files of the system" "$(printf '%s' "$c" | tail -1 | cut -c1-120)" "Timeline" "vatra store history"; fi
+pactl info >/dev/null 2>&1 && { pactl list short sinks 2>/dev/null | grep -qv auto_null && l ok "Sound" "a device is there" || l note "Sound" "No device. In VirtualBox: Settings, Audio"; } || l bad "Sound" "the sound service does not answer" "Start it" "vatra do 'Restart the sound' orb restart sound"
+if [ -e /dev/vboxguest ]; then l ok "VirtualBox" "$(ls /run/media/orbit 2>/dev/null | wc -l) shared folders"; fi
+# the person
+orbit-check any && l ok "Password" "set" || l note "Password" "None. Whoever sits here can change everything" "Set one" "vatra password"
+p=$(cat "$HOME/.config/orbit/copies" 2>/dev/null); if [ -z "$p" ]; then l note "Copies of your files" "There are none" "Set up" "vatra copies"; elif [ ! -d "$p" ]; then l note "Copies of your files" "${p##*/} is not connected" "Open" "vatra copies"; else n=$(ls -1r "$p/Vatra copies" 2>/dev/null | head -1); [ -n "$n" ] && l ok "Copies of your files" "the last one is from ${n%.tar.zst}" || l note "Copies of your files" "None was made yet" "Open" "vatra copies"; fi

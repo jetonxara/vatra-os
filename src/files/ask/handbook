@@ -1,0 +1,605 @@
+# What the assistant of Vatra knows. Entries are divided by empty lines.
+# q: ways to ask, divided by ;   a: the answer   b: a button, Label|command   t: a line for the terminal
+
+q what can you do; who are you; help me; what can i ask you; how do you work
+a I know Vatra and the terminal. Ask in your own words: how to change something, what a command does, what an error means, or things about this computer, like "what is my ip" or "how full is the disk". I read from a handbook that is inside Vatra, so nothing leaves this computer.
+
+q what is vatra; what is this system; is this linux; who made vatra; is it ubuntu
+a Vatra OS is a small Linux of its own. The desktop, the start program, the package system orb and the small programs were written for it. The kernel, the C library and the programs in the Store come from Linux and Ubuntu 24.04. Vatra is Albanian for the hearth.
+b About Vatra|vatra about
+
+q first steps; how do i start; i am new; beginner; getting started; tutorial
+a Press the Super key (the one with the Windows sign) and type what you want: a program, a setting or a sum. Super and E opens your files, Super and Enter a terminal, Super and comma the settings. A right click on the desktop, the bar or a title shows what can be done there.
+b Open Help|vatra help
+
+q install a program; get an app; add software; download programs; how to install something; where is the app store; install packages
+a Open the Store and search by name or purpose. The first time it fetches the list, about 20 MB. In the terminal the same is: sudo orb add NAME. Vatra uses orb, so apt, snap and dnf are not here.
+b Open the Store|vatra store
+t sudo orb add NAME
+
+q apt install; apt get; apt command not found; use apt; dpkg; snap install; flatpak; dnf; pacman; yum; brew
+a Vatra has its own package system, orb. It takes the same programs from the Ubuntu archive. apt install NAME becomes sudo orb add NAME, apt search becomes orb find, apt remove becomes sudo orb remove. A .deb file from somewhere else is not taken.
+t orb find WORD
+t sudo orb add NAME
+
+q install firefox; get a browser; web browser; internet browser; go on the internet; open websites; chrome; install chrome; brave
+a Firefox comes straight from Mozilla through the Store. Open the Store, choose Firefox and press Get. Chrome and Brave are not in the archive Vatra uses.
+b Get Firefox|vatra store show firefox
+t sudo orb add firefox
+
+q remove a program; uninstall an app; delete software; get rid of a program
+a Store, Installed, choose the program and press Remove. It can come back at any time through the Timeline.
+b Installed programs|vatra store
+t sudo orb remove NAME
+
+q update programs; renew apps; upgrade everything; new versions of programs
+a Store, Renew shows what is newer for the programs you added. In the terminal: orb updates shows it, sudo orb upgrade does it.
+b Open Renew|vatra store updates
+t sudo orb upgrade
+
+q update vatra; system update; upgrade the operating system; new version of vatra; is there an update
+a Store, Renew has a card for Vatra itself. It fetches only what changed and begins with the next restart. Your files, settings and programs stay. If you do not like it, the Timeline goes back.
+b Look for updates|vatra store updates
+t orb system
+
+q undo a change; go back; rollback; something broke after an update; restore the system; previous state; generation; timeline
+a Every change of the system makes a new generation and the old one stays. Store, Timeline shows them, and each can come back in a few seconds. Your own files are not touched by that.
+b Open the Timeline|vatra store history
+t sudo orb back --now
+
+q vatra does not start; it does not boot; boot problem; start menu; rescue; safe mode
+a If a start fails twice, Vatra takes the last generation that worked. In the menu at the very start you can also choose the version as installed, safe graphics for a black screen, or the kernel before the last renewal.
+
+q install vatra on the disk; install the system; keep my files after turning off; why is everything gone after restart; run without iso
+a When Vatra runs from the ISO, nothing is kept after turning off. Install Vatra puts it on a disk. It takes one whole disk and asks before it writes anything. It cannot live beside Windows on one disk.
+b Install Vatra|vatra install
+
+q dark mode; light mode; change the theme; night theme; make it dark; black background
+a Settings, Look, Theme. Programs that are open already change when they start again. The panel behind the clock has the same switch.
+b Open Look|:settings 0
+
+q change the wallpaper; background picture; desktop image; set my photo as background; my own wallpaper
+a Settings, Look shows the pictures of Vatra and those in your folder Pictures. For a picture from anywhere else: right click on it in Files, Use as wallpaper.
+b Open Look|:settings 0
+
+q change the color; accent colour; orange color; change the orange; highlight color
+a Settings, Look, Accent has eight colours, and Another accent lets you mix any colour you like.
+b Mix a colour|vatra colour
+
+q change the font; other letters; typeface; font of the desktop
+a Settings, Look, Letters shows every font that is here. More are in the Store: search for the word font, for example fonts-inter or fonts-roboto.
+b Choose letters|vatra font
+
+q everything is too small; text too small; make it bigger; zoom; scaling; everything is too big; size of everything; increase text size; dpi
+a Settings, Screen, Size of everything. Automatic goes by the size of the screen, or you choose 100 to 200 percent. Programs that are open already follow when they start again.
+b Open Screen|:settings 5
+
+q change the resolution; screen size; display size; black bars; full window of virtualbox; screen does not fill the window; screen went black after changing the size
+a In VirtualBox the screen follows its window by itself while Settings, Screen stands on Automatic. You can also choose a fixed size there. A new size is on trial for 15 seconds and then goes back by itself, so nothing can go wrong.
+b Open Screen|:settings 5
+
+q bigger cursor; mouse pointer size; pointer too small; change cursor size
+a Settings, Look, Size of the pointer.
+b Open Look|:settings 0
+
+q mouse speed; mouse too fast; mouse too slow; sensitivity; acceleration; left handed mouse; swap mouse buttons; scroll speed; wheel speed; natural scrolling; reverse scrolling; touchpad tap
+a Settings, Keyboard and mouse has the speed, the wheel and its direction, the main button for left-handed people, and tapping on a touchpad.
+b Open Keyboard and mouse|:settings 4
+
+q keyboard layout; change the keyboard language; albanian keyboard; type special letters; wrong letters when i type; second keyboard; switch keyboard; accents
+a Settings, Keyboard and mouse, Keyboard. Choose a Second layout there too, then Super and K changes between the two.
+b Open Keyboard and mouse|:settings 4
+
+q caps lock; change caps lock; caps as escape; num lock; key repeat
+a Settings, Keyboard and mouse: Caps Lock can be Ctrl, Escape or nothing, the number keys can be on from the start, and the repeat can be faster or slower.
+b Open Keyboard and mouse|:settings 4
+
+q keyboard shortcuts; list of shortcuts; hotkeys; key combinations; change a shortcut
+a Settings, Shortcuts shows all of them. Click the keys of one and press the new ones. Super alone opens the launcher, Super and Enter a terminal, Super and E files, Super and Q closes a window, Super and Tab shows all workspaces.
+b Open Shortcuts|:settings 3
+
+q my own shortcut; new shortcut; shortcut for a program; bind a key; open a program with keys; custom hotkey; make my own keyboard shortcut; make a shortcut
+a Settings, Shortcuts, at the end: Another one. Choose the program or type a command, then click on none and press the keys.
+b New shortcut|vatra bind
+
+q move the bar; taskbar at the bottom; bar position; panel at the bottom; hide things in the bar; customize the taskbar
+a Settings, Style: the shape, the height and where the bar lies. Settings, Bar has a switch for everything in it: clock, seconds, date, network, sound, processor, memory, titles.
+b Open Bar|:settings 1
+
+q pin a program; keep a program in the bar; add to taskbar; favourites; unpin
+a Right click on a program in the bar or in the launcher, then Keep on the bar. The same menu takes it off again.
+
+q clock with seconds; 12 hour clock; date in the bar; am pm; week starts on sunday
+a Settings, Bar.
+b Open Bar|:settings 1
+
+q time zone; wrong time; clock is wrong; set the time; change the date; the hour is wrong
+a Settings, System: Time zone for the place, Clock to set it by hand or from the network. In a virtual machine the clock comes from the computer around it.
+b Time zone|vatra zone
+b Clock|vatra clock
+t sudo orb set time CITY
+
+q workspaces; virtual desktops; several desktops; move a window to another workspace; switch desktop
+a Super and a number goes to a workspace. With Shift the window comes along. Super and Tab shows all of them at once. Settings, Windows says how many there are.
+b Open Windows|:settings 2
+
+q windows side by side; split screen; snap a window; tile windows; arrange windows; layout; tiling
+a Super and Ctrl and Left or Right fills a half of the screen. Rest the mouse on the maximize button, or press Super and Z, to choose from more places. Vatra can also arrange everything by itself: Super and G goes through the layouts Wide, Columns, Grid, One and Free. In Free you place the windows yourself.
+b Open Windows|:settings 2
+
+q windows overlap; normal windows; float windows; i want to place windows myself; stop tiling; like in windows
+a Choose the layout Free: Super and G until it says Free, or Settings, Windows. Super and V lets a single window float.
+b Open Windows|:settings 2
+
+q maximize; minimize; close a window; full screen; restore a window; double click title
+a Double click on the title or Super and M maximizes. Super and N minimizes, the window then waits in the bar. Super and Q or Alt and F4 closes. Super and F is the whole screen without the bar.
+
+q move a window; resize a window; make a window larger; drag windows; change the size of a window
+a Drag the title to move it, pull an edge or a corner to size it. From anywhere in the window: hold Super and drag with the left button to move, with the right one to size.
+
+q switch between windows; alt tab; next window; see all windows
+a Hold Alt and press Tab. Super and Tab shows all workspaces with their windows.
+
+q show the desktop; hide all windows
+a Super and D. The same keys bring the windows back.
+
+q screenshot; print screen; take a picture of the screen; capture part of the screen; snipping tool; where are screenshots
+a Print takes the whole screen, Shift and Print lets you draw a frame. The pictures go into your folder Pictures. If your keyboard has no such key, type picture into the launcher, or choose other keys in Settings, Shortcuts.
+b Picture of an area|:area
+b Open Pictures|vatra files ~/Pictures
+
+q record the screen; screen recording; make a video of the screen
+a There is no recorder inside. wf-recorder in the Store is made for desktops like this one, but it was not tried here.
+t sudo orb add wf-recorder
+
+q sound does not work; no sound; volume; louder; mute; audio problem; i hear nothing
+a Click the clock: the volume is in that panel. Settings, Sound plays a tone and shows where it comes out. In VirtualBox, Audio must be enabled in the settings of the machine, and Windows itself must not be muted.
+b Open Sound|:settings 6
+b Every program|vatra mixer
+
+q volume of one program; microphone; mic; app volume; mixer; loud browser; volume of firefox only; only one program louder
+a Settings, Sound, One by one: every program that makes sound has its own volume there, and so have the microphones.
+b Open it|vatra mixer
+
+q no internet; internet does not work; not connected; network problem; cannot download; no network card; offline
+a Click the clock to see the state. Settings, Network shows the card and the address. In VirtualBox: turn the machine off, Settings, Network, tick Enable Network Adapter and choose NAT. If there is an address but no pages, try 1.1.1.1 as name server.
+b Open Network|:settings 7
+t ping -c 3 1.1.1.1
+
+q fixed ip address; static ip; change dns; name server; set the router; gateway
+a Settings, Network, Address and name servers. You can keep the address from the network and only change the name servers.
+b Change it|vatra network
+
+q wifi; print; print a document; print on paper; wireless; connect to wlan; bluetooth; printer; print a page; scanner; webcam; camera
+a Not in this version. Vatra has no drivers and services for Wi-Fi, Bluetooth, printers and cameras yet. In a virtual machine the network of the computer around it is used, so Wi-Fi there works for Vatra too.
+
+q set a password; change my password; login password; remove the password; protect the computer
+a Settings, System, Password. It locks the screen and is asked before the system is changed. It does not encrypt the disk.
+b Set a password|vatra password
+
+q forgot my password; lost password; reset password
+a The desktop has no way around it, that is its purpose. The disk is not encrypted: from another Linux, delete the file orbit/password on the partition ORBIT-DATA, then there is no password any more.
+
+q lock the screen; lock automatically; screen lock after some minutes
+a Super and L locks at once. Settings, Screen, Lock after minutes does it by itself. Without a password Enter opens it again.
+b Lock now|:lock
+
+q turn off; shut down; restart; reboot; power button; log out; leave
+a Super and Escape, or right click on the mark in the bar. The power button asks the same question, and a second press turns off. Settings, System says what the button does. Vatra has no accounts to log out from.
+b Turn off or restart|:power
+
+q suspend; sleep mode; hibernate; battery
+a Not in this version. Vatra is made for virtual machines and desktop computers.
+
+q programs that start by themselves; autostart; startup programs; run at login; open at start; open a program when the computer starts; start something at boot; when it boots
+a Settings, Programs, Start with the desktop. Choose programs or type commands. The list is the file ~/.config/orbit/start.
+b Choose them|vatra start
+
+q default browser; default program; which program opens pdf; open with; change what opens a file; file associations
+a Settings, Programs, What opens what. For a single file: right click on it in Files, Open with.
+b What opens what|vatra kinds
+
+q settings; where are the settings; control panel; preferences; change settings; configure
+a Super and comma, or type what you want to change into the launcher, it finds single settings too.
+b Open Settings|:settings
+
+q reset the settings; default settings; backup my settings; save settings; restore settings; i messed up the settings; delete everything and start again; factory reset
+a Settings, System, All settings: keep a copy, bring one back, or begin as Vatra came. How it was before is always kept in Documents.
+b Open it|vatra settings
+
+q settings file; configuration file; config; edit settings by hand; where are settings stored
+a Everything of the desktop is one text file: ~/.config/orbit/settings. A change counts as soon as you save it. A line that you delete goes back to the usual.
+b Open the file|vatra edit ~/.config/orbit/settings
+
+q name of the computer; hostname; rename this computer
+a Settings, System, Name of this computer.
+b Change it|vatra name
+t sudo orb set name NAME
+
+q services; background services; daemon; systemctl; systemd; start a service; stop a service
+a Vatra has its own start program, so systemctl is not here. Settings, System, Services starts and stops them and says whether they come with the next start. In the terminal: orb services, sudo orb restart NAME, orb log NAME.
+b Open Services|vatra services
+t orb services
+
+q make my own service; run a program in the background always; own daemon; start a script at boot
+a Put a file into /etc/vatra/services, for example with: sudo orb put myfile /etc/vatra/services/myname. In it stand lines like: run /home/orbit/script.sh, user orbit, after network. It starts with the next restart. For something with a window use Start with the desktop instead.
+b Start with the desktop|vatra start
+
+q change a system file; edit etc; edit hosts file; change files as root; edit a protected file
+a Open it in the Editor and save: it asks and then saves it with your password. Files under /etc that are changed this way stay after a restart. The way back is sudo orb unput and the name of the file.
+t vatra edit /etc/hosts
+
+q where are my files; open files; file manager; folders; explorer; finder
+a Super and E. Your folder is /home/orbit, in the terminal also written as ~.
+b Open Files|vatra files
+
+q find a file; search for a file; lost file; where did i save it
+a In Files press Ctrl and F and type a part of the name, then Look deeper searches all folders below. In the terminal: find ~ -iname '*name*'.
+b Open Files|vatra files
+t find ~ -iname '*NAME*'
+
+q find text in files; search inside files; which file contains a word
+a grep looks inside files. -r goes through all folders, -i does not care about large and small letters, -n shows the line.
+t grep -rin "word" ~/Documents
+
+q trash; recycle bin; restore a deleted file; get back a file; undelete; empty the trash
+a Files, Trash. Choose the file, right click, Put back. Right after deleting, Ctrl and Z does it too. What rm deletes in the terminal does not go to the trash and is gone.
+b Open the trash|vatra files ~/.local/share/Trash/files
+
+q hidden files; show hidden files; files with a dot; dotfiles
+a In Files: right click on an empty place, Show hidden files. In the terminal: ls -A. Files whose name begins with a dot are hidden.
+t ls -A
+
+q usb stick; external disk; open a usb drive; eject; cd rom; memory stick
+a Plug it in, it appears on the left in Files. A click opens it, the arrow beside it lets it go. FAT, exFAT, NTFS and ext4 can be read. In VirtualBox the stick has to be given to the machine first: Devices, USB.
+b Open Files|vatra files
+
+q zip a folder; unzip; extract an archive; unpack; open a zip file; compress files; tar gz; rar; 7z
+a In Files: a double click unpacks an archive into a new folder beside it, a right click, Pack into a zip makes one. For 7z and rar get p7zip-full in the Store. In the terminal: unzip FILE.zip, tar -xf FILE.tar.gz.
+t unzip FILE.zip
+t tar -xf FILE.tar.gz
+
+q share files with windows; shared folder; virtualbox shared folder; copy files from windows; transfer files to the virtual machine; guest additions
+a In VirtualBox: Devices, Shared Folders, Shared Folder Settings, add a folder and tick Auto-mount. It then appears on the left in Files. Vatra has this built in, so do not install the Guest Additions.
+b Open Files|vatra files
+
+q copy and paste between windows and vatra; shared clipboard; clipboard with virtualbox; paste from windows; copy from windows to vatra; copy text from windows
+a In the menu of the VirtualBox window: Devices, Shared Clipboard, Bidirectional. Text then goes both ways. Vatra has this built in, so do not install the Guest Additions.
+
+q copy and paste; clipboard; copy text; paste text; copy in the terminal; paste in the terminal
+a Ctrl and C, Ctrl and V. In the terminal Ctrl and V pastes too, but copying is Ctrl and Shift and C, because Ctrl and C stops the running program there. What you mark with the mouse is also pasted with the middle button.
+
+q disk full; free space; how much space; clean up the disk; storage; make space
+a Settings, Storage shows what is used. Clean up deletes old generations that nobody needs. Also look into the trash. In the terminal: df -h ~ and du -sh ~/* show where the space went.
+b Open Storage|:settings 9
+t du -sh ~/* | sort -h
+
+q program does not respond; frozen program; kill a program; end task; task manager; hangs; crashed; force quit; kill a process; end a process; stop a process; running programs
+a Monitor, Programs, choose it, End. In the terminal: pkill NAME, and if it does not listen, pkill -9 NAME.
+b Open Monitor|vatra monitor
+t pkill NAME
+
+q computer is slow; slow; make it faster; performance; lag; uses too much memory; processor usage
+a Monitor shows who needs the processor and the memory. In VirtualBox give the machine more processors and memory while it is off. Settings, Look, Light on this computer turns motion off. Vatra draws with the processor, so films and games are not its strength.
+b Open Monitor|vatra monitor
+b Open Look|:settings 0
+
+q messages; notifications; turn off notifications; do not disturb; quiet; missed messages
+a Click the clock: messages wait in that panel, and Quiet keeps new ones from popping up.
+
+q calculator; calculate something; sum; math; percent
+a Type the sum into the launcher, for example 12*3.5, or ask me. The Calculator keeps the steps.
+b Calculator|vatra calc
+
+q write a text; notepad; text editor; edit a file; open a text file; word processor
+a The Editor is for text and code. For letters with formatting get LibreOffice Writer in the Store.
+b Open the Editor|vatra edit
+b LibreOffice Writer|vatra store show libreoffice-writer
+
+q office; word; excel; spreadsheet; powerpoint; presentation; open docx; open xlsx
+a LibreOffice opens and saves the files of Microsoft Office. In the Store: libreoffice-writer, libreoffice-calc, libreoffice-impress.
+b LibreOffice Writer|vatra store show libreoffice-writer
+b LibreOffice Calc|vatra store show libreoffice-calc
+
+q open a pdf; read pdf; pdf reader
+a Evince reads PDF documents, and Firefox opens them too.
+b Get Evince|vatra store show evince
+
+q play music; watch a video; media player; open mp4; open mp3; films
+a VLC plays nearly everything. The processor draws the picture, so choose smaller films.
+b Get VLC|vatra store show vlc
+
+q edit a photo; photoshop; draw; paint; picture editor; crop an image
+a GIMP edits photos, Inkscape draws with lines and shapes. Images shows and turns pictures.
+b Get GIMP|vatra store show gimp
+
+q windows programs; run exe; wine; install an exe; msi; mac programs
+a Programs for Windows or macOS do not run here. Look in the Store for one that does the same, or use the version for the browser.
+b Open the Store|vatra store
+
+q games; steam; play games; minecraft; 3d graphics; graphics card
+a There is no 3D graphics here, so Steam and most games do not work. Small ones from the archive do, for example gnome-mines or aisleriot. They were not tried by us.
+
+q whatsapp; discord; telegram; spotify; youtube; netflix; email; teams; zoom
+a Use the web page in Firefox. That works for mail, chats and YouTube. Services that need copy protection, like Netflix, may refuse.
+b Get Firefox|vatra store show firefox
+
+q language of vatra; change the system language; albanian language; translate the system
+a Vatra speaks only English for now. Keyboards exist for many languages.
+b Open Keyboard and mouse|:settings 4
+
+q is it safe; virus; antivirus; security; firewall; is my disk encrypted
+a Programs come from Ubuntu's archive and are checked against its signature, updates carry the signature of Vatra. Nothing listens on the network from the start, and the firewall lets nobody in. The disk is not encrypted, but the private folder is. Settings, Security checks all of it.
+b Check now|vatra checkup safety
+b Open Security|:settings 12
+
+q fillo; what is fillo; albanian programming language; write a fillo program; programim ne shqip
+a Fillo is a programming language in Albanian. In the Editor write a file that ends in .fillo and press Run, or type fillo in the terminal. There is an example in your folder Projects.
+b Open Fillo|foot -a vatra-fillo -T Fillo fillo
+
+q learn programming; run python; python program; write code; how to code; javascript; node
+a Get Python in the Store, write a file that ends in .py in the Editor and press Run. For JavaScript there is Node.js. For C: build-essential.
+b Get Python|vatra store show python
+t sudo orb add python
+
+q use git; clone a repository; github; version control
+a Get git in the Store. Then: git clone ADDRESS fetches a project, git add and git commit keep your changes, git push sends them.
+b Get Git|vatra store show git
+t git clone https://github.com/NAME/PROJECT
+
+q install docker; virtual machine; containers; virtualbox inside vatra
+a Not possible here: containers need parts of the kernel and services that Vatra does not have.
+
+q what is the super key; windows key; super button; meta key
+a The key with the Windows sign, between Ctrl and Alt. Pressed alone it opens the launcher.
+
+q open the terminal; command line; console; what is a terminal; shell; cmd; powershell
+a Super and Enter. A terminal takes commands as text. Type one and press Enter. The arrow up brings the last one back, Tab completes names, Ctrl and C stops a program. You can ask me here or in the terminal: ask how do I copy a folder.
+b Open a terminal|foot
+
+q change the terminal colors; terminal font; terminal text size; transparent terminal; bigger letters in the terminal
+a Settings, Look, Terminal has colours, letters, size and how solid it is. In a running terminal, Ctrl and plus or minus changes the size.
+b Open Look|:settings 0
+
+q scroll in the terminal; see earlier output; search in the terminal; clear the terminal
+a The wheel, or Shift and Page Up. Ctrl and Shift and R searches in what was said. Ctrl and L or the command clear empties the screen.
+
+q list files; list the files of a folder; basic terminal commands; most important commands; linux commands list; cheat sheet
+a ls shows what is here, cd FOLDER goes there, cd .. one up, pwd says where you are. cp copies, mv moves or renames, rm deletes for good, mkdir makes a folder. cat shows a file, less page by page, micro edits. Ask me about any of them, for example: what does grep do.
+
+q go to a folder in the terminal; change directory; current folder; where am i
+a cd FOLDER goes there, cd .. goes one up, cd alone goes home, pwd says where you are.
+t cd ~/Documents
+
+q copy a file in the terminal; copy a folder; duplicate a file
+a cp OLD NEW copies a file. For a folder with everything in it: cp -r FOLDER NEWNAME.
+t cp -r FOLDER NEWNAME
+
+q rename a file in the terminal; move a file; rename a folder
+a mv does both: mv OLD NEW renames, mv FILE FOLDER/ moves.
+t mv OLD NEW
+
+q delete a file in the terminal; remove a folder; rm rf; delete a directory
+a rm FILE deletes a file, rm -r FOLDER a folder with everything in it. There is no trash and no way back, so look twice, above all with a star.
+t rm -ri FOLDER
+
+q make a folder in the terminal; make a new folder; create a directory; create a file; make an empty file
+a mkdir NAME makes a folder, mkdir -p A/B/C several in a row. touch NAME makes an empty file.
+t mkdir NAME
+
+q read a file in the terminal; show a file; end of a file; follow a log
+a cat FILE shows all of it, less FILE page by page (q leaves), head and tail the beginning and the end. tail -f FILE goes on showing what is added.
+t less FILE
+
+q permission denied; operation not permitted; not allowed; access denied
+a You may not do that as yourself. For a script of your own: chmod +x FILE makes it runnable. For things of the system put sudo in front. Do not use sudo in your own folder, files made that way belong to root afterwards.
+t chmod +x FILE
+t sudo COMMAND
+
+q what is sudo; root; administrator; run as admin; superuser; become root
+a sudo COMMAND does one thing with all rights. If there is a password, it is asked for. Use it only when a command needs it, a mistake then can reach everything.
+t sudo COMMAND
+
+q command not found; no such command; bash command not found
+a The program is not here, or it is spelled another way. Look for it: orb find NAME. Then: sudo orb add NAME. Names of commands and packages are not always the same.
+t orb find NAME
+
+q no such file or directory; file not found error; cannot find the file
+a The path is not right from where you are. pwd says where you are, ls what is here. Large and small letters count. Names with spaces need quotes: "My file.txt".
+t pwd; ls
+
+q read only file system; changes in usr are gone; cannot write to usr
+a The system itself is made of packages that are never changed in place, that is why every change can be undone. What you write into /usr is gone after a restart. Use orb add for programs, ~/.local/bin for own ones, and orb put for files under /etc.
+
+q no space left on device
+a The disk or the memory disk is full. df -h shows which. Settings, Storage, Clean up helps with old generations.
+b Open Storage|:settings 9
+t df -h
+
+q write a script; bash script; make a shell script; run a script; automate something
+a In the Editor: the first line is #!/bin/bash, then one command on each line. Save it as name.sh and press Run, or in the terminal: chmod +x name.sh once, then ./name.sh.
+b Open the Editor|vatra edit
+t chmod +x name.sh && ./name.sh
+
+q what is a pipe; combine commands; send output to a file; redirect; greater than sign; vertical line
+a A | B gives what A says to B. A > FILE writes it into a file and replaces it, A >> FILE adds to the end. A && B does B only if A worked.
+t ls -l | less
+
+q environment variable; set a variable; export; path variable; bashrc; alias
+a export NAME=value sets one for this terminal. To keep it, write the line into ~/.bashrc. The same goes for a short name of your own: alias ll='ls -lA'. echo $PATH shows where commands are looked for; ~/.local/bin is a good place for own ones.
+b Open .bashrc|vatra edit ~/.bashrc
+
+q run in the background; keep running; stop a program in the terminal; ctrl c; job control
+a Ctrl and C stops it, Ctrl and Z pauses it, then bg lets it go on in the background and fg brings it back. COMMAND & starts it in the background.
+
+q download a file in the terminal; wget; curl a file
+a curl -LO ADDRESS or wget ADDRESS puts it into the folder where you are.
+t curl -LO ADDRESS
+
+q connect with ssh; remote server; copy files to a server; scp; ssh key
+a ssh NAME@SERVER connects. scp FILE NAME@SERVER: copies a file there. ssh-keygen makes a key, ssh-copy-id NAME@SERVER brings it to the server, then no password is needed.
+t ssh NAME@SERVER
+
+q which process uses a port; open ports; port in use; listening
+a ss -tlnp shows who listens. With sudo it shows the program too.
+t sudo ss -tlnp
+
+q schedule a task; cron; run something every day; timer; at a certain time
+a There is no cron here. A script with a loop does it: while true; do COMMAND; sleep 3600; done. Put it into Start with the desktop.
+b Start with the desktop|vatra start
+
+q compare two files; difference between files
+a diff -u A B shows the lines that differ. For folders: diff -r A B.
+t diff -u A B
+
+q checksum; sha256; verify a download; md5
+a sha256sum FILE prints the fingerprint. Compare it with the one on the page.
+t sha256sum FILE
+
+q large files; biggest files; what takes space
+a du -ah FOLDER | sort -h | tail -20 shows the twenty largest.
+t du -ah ~ 2>/dev/null | sort -h | tail -20
+
+q exit vim; leave vi; how to quit nano; leave micro; quit less
+a vim: Escape, then :q! and Enter. nano: Ctrl and X. micro: Ctrl and Q. less: q.
+
+q larger mind; better ai; smarter assistant; language model; download the ai; chatgpt; llm; free questions
+a I can be joined by a language model that answers freely. It runs on this computer, needs no account and sends nothing away. It is a download of 1.1 GB and wants 4 GB of memory. It can be wrong, so look at a command before you run it.
+b Get it|vatra ask --mind
+
+q delete my data; factory reset; start over; remove everything; reinstall
+a For the settings: Settings, System, All settings. For all of it, install Vatra again from the ISO onto the same disk; everything on it is deleted then, so copy what you need first.
+b All settings|vatra settings
+
+q webpage does not load; certificate error; site not secure; secure connection failed
+a Look at the clock first: a wrong date breaks secure pages. Then try another page to see whether it is the network.
+b Clock|vatra clock
+
+q open links in firefox; links do not open; click a link nothing happens
+a Settings, Programs, What opens what, Web pages and links.
+b What opens what|vatra kinds
+
+q thanks; thank you; good job; great; nice
+a You are welcome.
+
+q hello; hi; hey; good morning; good evening; tung; pershendetje
+a Hello. What would you like to know?
+
+q accounts; add a user; second user; several people; switch user
+a There is one person per Vatra. The user in the terminal is called orbit.
+
+q accessibility; larger contrast; screen reader; i cannot see well; high contrast
+a Size of everything, larger letters and the pointer are in Settings. Everything can be used with the keyboard. A screen reader and a magnifier are not in this version.
+b Open Screen|:settings 5
+
+q save power; motion; animations; turn off animations; reduce motion
+a Settings, Look, Motion: none, calm or quick.
+b Open Look|:settings 0
+
+q clipboard history; what did i copy before; copy several things; paste an older text; clipboard manager
+a Super and Shift and V shows the texts that were copied before. Click one, then paste it. All of it is forgotten when the computer is turned off. Settings, Programs turns it off altogether.
+b Copied before|vatra clips
+b Open Programs|:settings 8
+
+q night light; blue light; warm light; screen too blue; easier for the eyes; night shift; red screen; yellow screen
+a Settings, Screen, Warm light. It can be there always or only in the evening.
+b Open Screen|:settings 5
+
+q timer; alarm; remind me; set a reminder; wake me; countdown; stopwatch
+a Tell me, for example: timer 10 minutes, or: remind me in 30 minutes to call Ana, or: remind me at 18:30 to leave. Cancel all timers takes them back.
+
+q search everything; find anything; spotlight; start menu search; search for programs and files
+a Press Super and type. The launcher finds programs, settings, your files and folders by name, does sums, and passes questions on to me.
+
+q style of the desktop; make it look like a mac; look like macos; look like windows 11; dock; taskbar in the middle; centred taskbar; different look; change the style; floating bar
+a Settings, Style. Dock is a slim bar with a dock below, Centred puts the programs in the middle, Island is a bar that floats, Vatra is the usual one. Below that every part can be changed by itself: height, corners, shadows, the side of the window buttons, the launcher in the middle.
+b Open Style|:settings 11
+t vatra style use Dock
+
+q hide the dock; dock size; icons grow; bigger dock; auto hide the taskbar
+a Settings, Style, The dock: its size, whether it grows under the mouse, and whether it hides itself. These rows show when the shape is Dock.
+b Open Style|:settings 11
+
+q save my style; share my look; my own theme; export theme; import theme; carry the look to another computer
+a Settings, Style, Your own. Keep gives the look a name, and a menu there puts it into Documents as one small file. On another computer: Bring in from files.
+b Styles|vatra style
+
+q round corners; shadows of windows; window buttons on the left; coloured dots; height of the title bar; transparent bar; see through bar
+a Settings, Style, Windows and The bar.
+b Open Style|:settings 11
+
+q warmer colours; true black; amoled; cooler colours; tone of the windows; contrast of the theme
+a Settings, Style, Tone of the surfaces: Vatra, Warm, Cool or Plain. Plain is pure white or pure black. Open programs follow when they start again.
+b Open Style|:settings 11
+
+q reminder; remind me; how do reminders work; calendar; add an appointment; birthday; every week
+a Type it as you would say it: "remind me to call Ana tomorrow at 9", "every friday at 17 backup", "birthday of Drita on 3 May". It stands in the calendar, also after a restart. What came due while the computer was off is told at the next start.
+b Open the calendar|vatra days
+t vatra days add dentist on monday at 15:00
+
+q run a command every day; scheduled task; cron; do something every night; automate
+a In the calendar begin the text with an exclamation mark, then it is run instead of shown.
+t vatra days add '!vatra notify Friday "Time to tidy up" every friday at 17:00'
+b Open the calendar|vatra days
+
+q emoji; symbols; special characters; smiley; insert a sign; euro sign; arrow sign
+a Super and the full stop. Type what you look for, Enter puts it where you were writing.
+b Signs|vatra signs
+
+q notes; sticky notes; quick note; write something down
+a Super, Shift and N. Notes save themselves and lie in Documents, Notes, as plain text.
+b Open Notes|vatra notes
+
+q draw on a picture; mark up a screenshot; crop a picture; hide something in a screenshot; annotate; arrow on a picture
+a After taking a picture press Draw on it, or open it and press D: pen, arrow, frame, words, a bar that hides, and cut. It is saved as a new picture.
+b Take a picture|vatra area
+
+q preview a file; quick look; look inside a file without opening
+a In Files choose it and press Space. Space again closes it, the arrows go to the next one.
+b Open Files|vatra files
+
+q back up my files; backup; time machine; copy my files to a usb stick; save my documents; copies of my files
+a Settings, Storage, Copies of your files: choose a disk, a stick or a shared folder of Windows. It can make one every evening, and brings single files or everything back.
+b Copies of your files|vatra copies
+
+q something is broken; repair vatra; troubleshoot; check my computer; diagnose; what is wrong with my computer
+a This looks at network, clock, room, services, sound and the files of the system, and has a button for what it finds.
+b Check this computer|vatra checkup
+t vatra checkup --text
+
+q hot corners; corner of the screen; push the mouse into the corner
+a Settings, Windows, Corners of the screen: each can show all workspaces, the desktop, the launcher, the calendar, lock, or open Ask or Notes.
+b Open Windows|:settings 2
+
+q shortcuts like windows; shortcuts like mac; cmd c; command key like on a mac; familiar shortcuts
+a Settings, Shortcuts, at the top: like Vatra, Windows or macOS. For macOS, Super and C copies and Super and V pastes.
+b Open Shortcuts|:settings 3
+
+q do not disturb; quiet hours; no notifications at night; mute messages; focus mode
+a The bell in the panel is quiet for an hour, until tomorrow or until you change it. Settings, Bar has quiet hours for every day. Reminders still come.
+b Open Bar|:settings 1
+
+q turn the firewall on; open a port; allow a port; block connections; who can reach my computer; port forwarding
+a Settings, Security, Firewall. It is on from the start and lets nobody in. Answers to what you ask for always come. A program that others should reach needs an opening there.
+b Firewall|vatra firewall
+t sudo vatra firewall allow tcp 8000 Test
+
+q sandbox; run a program safely; untrusted program; isolate a program; program in a box; permissions of a program; stop a program from seeing my files
+a A program in a box has a home of its own. It sees neither your files nor the screen, other programs or what you copied. Right click on it and choose Open in a box, or say in Settings, Security which ones always run so, and whether they get the internet or a folder.
+b Programs in a box|vatra boxes
+t box COMMAND
+
+q encrypt a folder; private folder; hide files; vault; protect files with a password; secret files
+a Settings, Security, Private folder. What you put into the folder Private is encrypted on the disk and only opens with its own password. It closes when the screen locks. If you forget the password, nobody can bring the files back.
+b Private folder|vatra vault
+
+q too many wrong passwords; password takes long; lock waits; brute force
+a Every wrong password makes the next answer take longer, up to a minute. The right one ends that. Settings, Security, Check now says how many there were.
+b Check now|vatra checkup safety
+
+q can you learn; train you; teach you; how do you learn; do you get better; remember something; does the assistant learn
+a Yes, and only on this computer. Press Right or Wrong under an answer: I train on it at once. Tell me what is right and I keep it. Say "remember that my server is 192.168.1.20" and I use it later. I also read the help of programs you install. Learned, below, shows all of it and deletes what you do not want.
+b What I learned|:learned
+
+q pick an old command; search the history; find a file in the terminal; ctrl r; fuzzy search
+a In the terminal Ctrl and R searches what you typed before, Ctrl and T puts in the name of a file. The arrow up only goes through lines that begin like what you typed.

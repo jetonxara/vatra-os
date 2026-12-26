@@ -1,0 +1,3 @@
+# Inside VirtualBox: shared folders and copy and paste with the computer around it
+run /usr/lib/orbit/share
+after desktop

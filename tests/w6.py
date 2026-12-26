@@ -1,0 +1,12 @@
+from g import *
+d=D(); d.key('esc'); time.sleep(1); rd=lambda p: d.user('cat '+p)
+d.go('vatra edit ~/t.txt',3); d.pic('e-new'); d.type('first line\nsecond line\n\tthird'); d.key('ctrl','s'); time.sleep(.8); print(repr(rd('~/t.txt'))); check('saved','first line\nsecond line\n\tthird' in rd('~/t.txt'))
+d.key('ctrl','z'); d.key('ctrl','z'); d.key('ctrl','z'); time.sleep(.3); d.pic('e-undo'); d.key('ctrl','y'); d.key('ctrl','y'); d.key('ctrl','y'); time.sleep(.2); d.key('ctrl','a'); d.key('ctrl','c'); d.key('ctrl','end'); d.key('ret'); d.key('ctrl','v'); time.sleep(.3); d.key('ctrl','s'); time.sleep(.6); t=rd('~/t.txt'); print(repr(t)); check('undo, redo, copy, paste', t.count('second line')==2)
+d.user('echo "changed by another program" >> ~/t.txt'); time.sleep(.5); d.type('mine'); d.key('ctrl','s'); time.sleep(.8); d.pic('e-conflict'); check('does not overwrite others silently','changed by another' in rd('~/t.txt') and 'mine' not in rd('~/t.txt')); d.key('esc')
+d.key('meta_l','q'); time.sleep(.8); d.pic('e-close'); check('asks before closing', 'vatra-edit' in d.wins()); d.user('pkill -f "vatra edit"')
+d.user('python3 -c 1 2>/dev/null; for i in $(seq 1 60000); do echo "int row_$i = $i; // a line of code \\"text\\""; done > ~/big.c; ls -la ~/big.c'); d.go('vatra edit ~/big.c',4); d.key('ctrl','f'); d.type('row_45000'); d.key('ret'); time.sleep(1); d.pic('e-big'); d.key('esc'); print(d.sh('ps -o rss,args -C vatra')); d.user('pkill -f "vatra edit"')
+d.go('vatra edit /etc/hosts',3); d.type('x'); d.key('ctrl','s'); time.sleep(.8); d.pic('e-denied'); d.user('pkill -f "vatra edit"')
+d.user('cp /usr/bin/foot ~/bin.dat'); d.go('vatra edit ~/bin.dat',2.5); d.pic('e-bin'); d.user('pkill -f "vatra edit"')
+d.go('vatra calc',2.5); d.type('(3+4)*2^3\n'); time.sleep(.3); d.type('ans/7\n'); d.type('sqrt(2)\n'); d.type('10%3+\n'); d.type('1/0\n'); time.sleep(.5); d.pic('e-calc'); d.user('pkill -f "vatra calc"')
+d.go('vatra monitor',4); d.click(170,103); time.sleep(3); d.pic('e-mon'); d.user('pkill -f "vatra monitor"')
+print(OK); d.user('for i in 1 2 3; do true; done'); d.stop(); d.sheet('m7.jpg',3,800)

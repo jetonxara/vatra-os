@@ -1,0 +1,6 @@
+name Settings
+note make it yours
+id vatra-settings
+icon settings
+cats System;
+run :settings

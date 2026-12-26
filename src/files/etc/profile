@@ -1,0 +1,2 @@
+export PATH=$HOME/.local/bin:/usr/local/bin:/usr/bin:/usr/sbin:/bin:/sbin EDITOR=micro PAGER=less LESS=-R LANG=C.UTF-8
+[ -n "$BASH_VERSION" ] && . /etc/bash.bashrc

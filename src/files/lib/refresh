@@ -1,0 +1,13 @@
+#!/bin/sh
+# Lists that belong to all packages together: libraries, menus' pictures, file kinds, settings of programs.
+# Only needed when something was added to Vatra OS itself
+[ "$1" = again ] || [ -n "$(ls /run/orbit/data/orbit/parts 2>/dev/null)" ] || exit 0
+L=/usr/lib/x86_64-linux-gnu
+ldconfig 2>/dev/null
+[ -x $L/glib-2.0/glib-compile-schemas ] && $L/glib-2.0/glib-compile-schemas /usr/share/glib-2.0/schemas 2>/dev/null
+[ -x $L/gdk-pixbuf-2.0/gdk-pixbuf-query-loaders ] && $L/gdk-pixbuf-2.0/gdk-pixbuf-query-loaders > $L/gdk-pixbuf-2.0/2.10.0/loaders.cache.new 2>/dev/null && mv $L/gdk-pixbuf-2.0/2.10.0/loaders.cache.new $L/gdk-pixbuf-2.0/2.10.0/loaders.cache
+command -v update-mime-database >/dev/null && update-mime-database /usr/share/mime 2>/dev/null
+command -v update-desktop-database >/dev/null && update-desktop-database -q 2>/dev/null
+# The desktop looks again for programs
+[ "$1" = again ] && [ -p /run/user/1000/orbit-say ] && echo apps | dd of=/run/user/1000/orbit-say oflag=nofollow,nonblock conv=nocreat,notrunc status=none 2>/dev/null
+exit 0

@@ -1,0 +1,6 @@
+name Private folder
+note encrypted
+id vatra-vault
+icon password
+cats System;
+run vatra vault

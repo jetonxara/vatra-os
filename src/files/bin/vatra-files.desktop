@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Files
+Exec=vatra files %f
+MimeType=inode/directory;
+NoDisplay=true

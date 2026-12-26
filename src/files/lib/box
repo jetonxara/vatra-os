@@ -1,0 +1,15 @@
+#!/bin/bash
+# Runs a program in a box: it sees the system, but not your files, not other programs and, unless allowed, not the network
+#   box [--name NAME] [--net] [--downloads | --home] COMMAND ...
+N= net=0 files=none short=0
+while :; do case "$1" in --name) N=$2; shift 2;; --net) net=1; shift;; --short) short=1; shift;; --downloads) files=downloads; shift;; --home) files=home; shift;; --) shift; break;; -*) echo "box [--name NAME] [--net] [--downloads | --home] COMMAND ..." >&2; exit 1;; *) break;; esac; done
+[ $# -gt 0 ] || { echo "box [--name NAME] [--net] [--downloads | --home] COMMAND ..." >&2; exit 1; }
+[ -n "$N" ] || N=$(basename -- "${1%% *}"); N=$(printf '%s' "$N" | tr -c 'A-Za-z0-9._-' _); case "$N" in .*) N=_$N;; esac
+R=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}; W=${WAYLAND_DISPLAY:-wayland-0}; B=$HOME/.local/share/vatra/boxes/$N; mkdir -p "$B" || exit 1
+a=(--ro-bind / / --dev /dev --proc /proc --tmpfs /tmp --tmpfs /run --tmpfs /home --tmpfs /root --dir "$R" --chmod 0700 "$R" --ro-bind-try /run/resolv.conf /run/resolv.conf --unshare-all --cap-drop ALL --hostname box --setenv VATRA_BOX "$N" --unsetenv DISPLAY --unsetenv DBUS_SESSION_BUS_ADDRESS)
+[ -e /mnt ] && a+=(--tmpfs /mnt); [ -S "$R/$W" ] && a+=(--ro-bind "$R/$W" "$R/$W"); [ -S "$R/pulse/native" ] && a+=(--ro-bind "$R/pulse/native" "$R/pulse/native")
+if [ $files = home ]; then a+=(--bind "$HOME" "$HOME" --tmpfs "$HOME/.local/share/vatra" --tmpfs "$HOME/.config/orbit"); [ -d "$HOME/Private" ] && a+=(--tmpfs "$HOME/Private"); [ -d "$HOME/.ssh" ] && a+=(--tmpfs "$HOME/.ssh"); else
+	a+=(--bind "$B" "$HOME"); for d in .config/gtk-3.0 .config/fontconfig; do [ -d "$HOME/$d" ] && a+=(--ro-bind "$HOME/$d" "$HOME/$d"); done; [ $files = downloads ] && mkdir -p "$HOME/Downloads" && a+=(--bind "$HOME/Downloads" "$HOME/Downloads"); fi
+[ $net = 1 ] && a+=(--share-net); [ $short = 1 ] && a+=(--die-with-parent); [ -t 0 ] || a+=(--new-session)
+a+=(--chdir "$HOME")
+exec bwrap "${a[@]}" -- "$@"

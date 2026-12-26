@@ -1,0 +1,8 @@
+out/
+src/core/target/
+src/desk/orbit-desk
+src/apps/vatra
+src/apps/ask
+__pycache__/
+kernel/linux-source-*
+*.gguf

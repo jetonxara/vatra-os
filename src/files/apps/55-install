@@ -1,0 +1,6 @@
+name Install Vatra
+note put it on a disk
+id vatra-install
+icon install
+cats System;
+run vatra install

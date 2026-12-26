@@ -1,0 +1,5 @@
+# A plain terminal behind the desktop: Ctrl Alt F2
+run /usr/bin/orbit-login
+user orbit
+tty /dev/tty2
+env TERM=linux

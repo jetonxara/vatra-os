@@ -1,0 +1,19 @@
+#!/bin/sh
+# Every wired card asks for an address and keeps it. What stands in /etc/vatra/network counts first:
+#   address 192.168.1.20/24
+#   router 192.168.1.1
+#   names 1.1.1.1 8.8.8.8
+F=/etc/vatra/network
+get() { sed -n "s/^$1 //p" $F 2>/dev/null | head -1; }
+A=$(get address)
+for c in /sys/class/net/*; do
+	n=${c##*/}; [ "$n" = lo ] && continue; [ -e "$c/device" ] || continue
+	ip link set "$n" up
+	if [ -n "$A" ]; then
+		ip addr flush dev "$n"; ip addr replace "$A" dev "$n"; R=$(get router); [ -n "$R" ] && ip route replace default via "$R" dev "$n"
+		: > /run/resolv.conf; for s in $(get names); do echo "nameserver $s" >> /run/resolv.conf; done
+		exec sleep infinity
+	fi
+	busybox udhcpc -f -i "$n" -s /usr/lib/orbit/lease -t 5 -T 2 -A 8 -S &
+done
+wait; exec sleep infinity

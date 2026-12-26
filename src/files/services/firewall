@@ -1,0 +1,3 @@
+# Nobody comes in from outside, except where /etc/vatra/firewall says so
+run /usr/lib/orbit/firewall start
+once

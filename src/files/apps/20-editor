@@ -1,0 +1,6 @@
+name Editor
+note text and code
+id vatra-edit
+icon edit
+cats Office;Development;
+run vatra edit

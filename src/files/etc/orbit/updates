@@ -1,0 +1,2 @@
+# Where updates of Vatra OS itself are looked for. What comes from there must carry the signature of Vatra
+https://github.com/jetonxara/vatra-os/releases/latest/download

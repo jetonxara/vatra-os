@@ -1,0 +1,6 @@
+#!/bin/bash
+# Vatra has no printed manuals inside. The assistant and the help of the program itself come instead
+[ $# -ge 1 ] || { echo "man COMMAND"; exit 1; }
+for c; do :; done
+ask --short "$c" 2>/dev/null && echo
+if command -v "$c" >/dev/null 2>&1; then echo "What $c says about itself:"; echo; { case $(type -t "$c") in builtin) help "$c" ;; *) timeout 5 "$c" --help </dev/null ;; esac; } 2>&1 | ${PAGER:-less -FRX}; else echo "There is no command called $c here. Look for it: orb find $c"; exit 1; fi

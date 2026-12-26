@@ -1,0 +1,6 @@
+name About Vatra
+note version and computer
+id vatra-about
+icon welcome
+cats System;
+run vatra about

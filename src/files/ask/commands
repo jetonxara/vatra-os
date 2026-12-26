@@ -1,0 +1,128 @@
+ls|shows what is in a folder|ls -lA|with sizes, dates and hidden files|ls -lt|the newest first
+cd|goes to another folder|cd ~/Documents|there|cd ..|one up|cd -|back to where you were
+pwd|says in which folder you are
+cp|copies files and folders|cp A B|A gets a second copy called B|cp -r FOLDER NEW|a folder with everything in it|cp -i A B|asks before it replaces something
+mv|moves or renames|mv OLD NEW|renames|mv FILE FOLDER/|moves it there
+rm|deletes for good, there is no trash|rm FILE|deletes it|rm -r FOLDER|a folder with everything in it|rm -i *|asks for each one
+mkdir|makes a folder|mkdir -p A/B/C|several in a row
+rmdir|removes an empty folder
+touch|makes an empty file, or gives a file the time of now|touch NEW.txt|an empty file
+cat|shows a whole file|cat FILE|all of it|cat A B > C|puts two files together
+less|shows something page by page. Space goes on, / searches, q leaves|less FILE|read a file
+head|shows the beginning|head -n 20 FILE|the first 20 lines
+tail|shows the end|tail -n 20 FILE|the last 20 lines|tail -f FILE|goes on showing what is added
+grep|finds lines with a word|grep -i word FILE|large and small letters are the same|grep -rn word FOLDER|in all files below, with line numbers|grep -v word FILE|the lines without it
+find|looks for files by name, size or age|find ~ -iname '*.pdf'|all PDF files|find . -size +100M|larger than 100 MB|find . -mtime -1|changed since yesterday
+sed|changes text on its way|sed 's/old/new/g' FILE|shows it with every old replaced|sed -i 's/old/new/g' FILE|changes the file itself
+awk|works with columns of text|awk '{print $1}' FILE|the first column|awk -F, '{s+=$2} END {print s}' FILE|the sum of the second column of a list with commas
+sort|puts lines in order|sort -n FILE|as numbers|sort -u FILE|each line once|sort -h|understands 10K and 2M
+uniq|joins equal lines that follow each other|sort FILE | uniq -c|counts how often each one comes
+wc|counts lines, words and letters|wc -l FILE|the lines
+cut|takes parts of each line|cut -d, -f2 FILE|the second field between commas
+tr|replaces letters|tr a-z A-Z < FILE|all in large letters
+diff|shows how two files differ|diff -u A B|with the lines around|diff -r A B|two folders
+chmod|says who may read, change or run a file|chmod +x FILE|makes it runnable|chmod 600 FILE|only you may read and change it|chmod 644 FILE|you change it, everybody reads it
+chown|gives a file to another user|sudo chown orbit:orbit FILE|gives it back to you
+ln|makes a second name for a file|ln -s PLACE NAME|a link that points there
+sudo|does one command with all rights|sudo COMMAND|asks for the password, if there is one
+ps|shows running programs|ps aux|all of them|ps aux | grep NAME|look for one
+top|shows who needs the processor. btop is the nicer one here|btop|with colours and the mouse
+btop|shows processor, memory, disks and network, in the terminal
+kill|ends a program by its number|kill NUMBER|asks it to end|kill -9 NUMBER|ends it at once, unsaved work is lost
+pkill|ends programs by name|pkill firefox|every firefox
+df|shows how full the disks are|df -h|in MB and GB
+du|shows how large folders are|du -sh FOLDER|one sum|du -sh * | sort -h|everything here, the largest last
+free|shows the memory|free -h|in MB and GB
+uptime|says how long the computer has been running
+date|shows date and time|date +%Y-%m-%d|only the date, 2026-12-26
+ip|shows and changes the network|ip a|the addresses|ip route|the way out
+ping|asks another computer whether it is there|ping -c 3 1.1.1.1|three times
+ss|shows connections|ss -tlnp|who listens|ss -tnp|who is connected
+curl|fetches something from the web|curl -LO ADDRESS|saves the file|curl -s ADDRESS | less|reads it here
+wget|downloads files|wget ADDRESS|into this folder|wget -c ADDRESS|goes on with a broken download
+ssh|opens a terminal on another computer|ssh NAME@SERVER|connects|ssh -p 2222 NAME@SERVER|through another port
+scp|copies files to or from another computer|scp FILE NAME@SERVER:|there, into the home folder|scp NAME@SERVER:FILE .|from there to here
+rsync|copies only what changed|rsync -av FROM/ TO/|a whole folder
+ssh-keygen|makes a key for ssh|ssh-keygen -t ed25519|the usual kind today
+tar|packs folders into one file and out again|tar -xf FILE.tar.gz|unpacks|tar -czf NEW.tar.gz FOLDER|packs|tar -tf FILE.tar.gz|only looks inside
+zip|packs into a zip|zip -r NEW.zip FOLDER|a folder
+unzip|unpacks a zip|unzip FILE.zip|here|unzip FILE.zip -d FOLDER|into a folder|unzip -l FILE.zip|only looks inside
+gzip|makes one file smaller|gzip FILE|becomes FILE.gz|gzip -d FILE.gz|back again
+xz|makes one file much smaller, slowly|xz FILE|becomes FILE.xz|xz -d FILE.xz|back again
+file|says what kind of file something is|file NAME|looks inside, not at the name
+stat|shows everything about a file: size, times, rights
+which|says where a command comes from|command -v NAME|the same, always works
+type|says what a word means to the shell: command, alias or built in
+echo|prints words|echo $PATH|what a variable holds
+printf|prints words in a form|printf '%s\n' A B|each on its own line
+export|makes a variable for the programs you start|export NAME=value|until the terminal closes
+env|shows all variables, or starts a program with others
+alias|a short name for a command|alias ll='ls -lA'|until the terminal closes. Write it into ~/.bashrc to keep it
+source|reads a script into this terminal|source ~/.bashrc|after you changed it
+history|shows the commands you typed|history | grep WORD|look for one. Ctrl and R searches while you type
+clear|empties the terminal. Ctrl and L does the same
+exit|closes the terminal or leaves a script. Ctrl and D does the same
+man|says what a command does. Here it asks the assistant and the command itself|man NAME|or: NAME --help
+xargs|turns lines into words behind a command|find . -name '*.tmp' | xargs rm|deletes what was found
+tee|writes to a file and shows it too|COMMAND | tee FILE|see it and keep it
+watch|repeats a command and shows the result|watch -n 5 df -h|every 5 seconds
+sleep|waits|sleep 10|ten seconds
+nohup|lets a program go on when the terminal closes|nohup COMMAND &|its words go into nohup.out
+jobs|shows what this terminal has running in the background|fg|brings it back|bg|lets a paused one go on
+nano|a simple editor. The keys are shown at the bottom, Ctrl and X leaves|nano FILE|edit it
+micro|an editor with the usual keys: Ctrl and S saves, Ctrl and Q leaves|micro FILE|edit it
+vim|a strong editor with keys of its own. Escape, then :q! leaves. It is in the Store|sudo orb add vim|get it
+nnn|shows files in the terminal. The arrows move, q leaves
+git|keeps every version of your work|git clone ADDRESS|fetch a project|git status|what has changed|git add . && git commit -m 'words'|keep it|git log --oneline|the versions
+python3|runs Python. It is in the Store|python3 FILE.py|run a program|python3 -m http.server|shows this folder to your browser at port 8000
+make|builds a program by its Makefile. It comes with build-essential
+gcc|turns C into a program. It comes with build-essential|gcc -o NAME FILE.c|build|./NAME|run it
+sha256sum|prints the fingerprint of a file|sha256sum FILE|compare it with the one on the page
+base64|turns anything into letters and back|base64 FILE|there|base64 -d FILE|and back
+dd|copies raw data, also over whole disks. One wrong letter deletes a disk
+mount|shows what is mounted, or mounts a disk. Files does it with a click|mount | less|look
+lsblk|shows the disks and their parts
+lsusb|shows what hangs on USB
+lspci|shows the cards in the computer
+dmesg|shows what the kernel said|sudo dmesg | tail|the last words
+uname|names the system|uname -a|kernel and all
+hostname|says the name of this computer
+whoami|says who you are here
+id|says who you are and to which groups you belong
+seq|counts|seq 1 10|from 1 to 10
+bc|calculates. It is in the Store. The launcher and I can do sums too
+tree|draws folders as a tree|tree -L 2|two levels deep|tree -d|only folders
+realpath|says the full path of a file
+basename|the name without the folders
+dirname|the folders without the name
+test|checks something in a script|[ -f FILE ] && echo yes|is there such a file
+if|decides in a script|if [ -f A ]; then echo yes; else echo no; fi|is there a file A
+for|repeats for each word|for f in *.jpg; do echo "$f"; done|every picture
+while|repeats as long as something is true|while true; do date; sleep 5; done|for ever. Ctrl and C stops it
+crontab|is not here. A script with a loop and sleep does the same
+systemctl|is not here. Vatra has its own: orb services, sudo orb restart NAME
+apt|is not here. Vatra takes the same programs with orb|orb find WORD|look|sudo orb add NAME|get it
+orb|the package system of Vatra|orb find WORD|look for a program|sudo orb add NAME|get it|sudo orb remove NAME|take it away|orb history|every change|sudo orb back --now|undo the last one
+vatra|starts the windows of Vatra|vatra files FOLDER|a folder|vatra edit FILE|the editor|vatra open FILE|with whatever fits
+ask|asks me, the assistant, from the terminal|ask how do I unzip a file|in your own words
+fillo|runs programs in Fillo, a programming language in Albanian|fillo FILE.fillo|run it
+wl-copy|puts text into the clipboard|ls | wl-copy|the list
+wl-paste|prints the clipboard|wl-paste > FILE|into a file
+grim|takes a picture of the screen|grim PICTURE.png|all of it
+pactl|controls the sound|pactl set-sink-volume @DEFAULT_SINK@ 50%|half as loud
+xdg-open|opens a file or a page with whatever fits|xdg-open PAGE.html|in the browser
+busybox|many small tools in one file|busybox --list|which
+squashfs-tools|makes and opens the packages of Vatra
+ffmpeg|turns films and music into other kinds. It is in the Store|ffmpeg -i IN.mov OUT.mp4|a film
+convert|changes pictures. It comes with imagemagick from the Store|convert IN.png OUT.jpg|another kind
+node|runs JavaScript. It is in the Store as nodejs|node FILE.js|run a program
+shutdown|turns off. Here it is orb off, and orb restart-machine
+reboot|restarts. Here it is orb restart-machine
+fzf|lets you pick a line from a list while you type|vatra open "$(fzf)"|pick a file below here and open it
+rg|searches words in all files below a folder, fast. Its long name is ripgrep|rg WORD|in every file below here|rg -i WORD|large and small letters alike|rg -l WORD|only the names of the files
+jq|takes JSON apart|jq . FILE.json|shows it neatly, in colours|jq '.name' FILE.json|only this field|jq '.[].title' FILE.json|this field of every entry
+tmux|keeps terminals running and splits a window into parts|tmux|begins. Ctrl B, then % splits left and right, " above and below|tmux attach|back to what still runs|tmux ls|what runs
+split|cuts a file into pieces|split -b 100M FILE|pieces of 100 MB|cat x* > FILE|puts them together again
+shuf|mixes lines|shuf -n 1 FILE|one line by chance
+firewall|says who may reach this computer from outside|sudo vatra firewall allow tcp 22 Login|opens one door|vatra firewall list|what is open
+box|runs a program where it sees neither your files nor the network|box COMMAND|without anything|box --net COMMAND|with the internet|box --net --downloads COMMAND|and with the folder Downloads

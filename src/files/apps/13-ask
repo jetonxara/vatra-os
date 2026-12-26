@@ -1,0 +1,6 @@
+name Ask
+note the assistant: how do I …
+id vatra-ask
+icon ask
+cats System;
+run vatra ask

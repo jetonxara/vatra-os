@@ -1,0 +1,6 @@
+name Help
+note shortcuts and first steps
+id vatra-help
+icon help
+cats System;
+run vatra help

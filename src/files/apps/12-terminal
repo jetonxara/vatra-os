@@ -1,0 +1,6 @@
+name Terminal
+note bash
+id foot
+icon terminal
+cats System;Development;
+run foot

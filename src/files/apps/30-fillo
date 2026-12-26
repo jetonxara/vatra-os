@@ -1,0 +1,6 @@
+name Fillo
+note programming in Albanian
+id vatra-fillo
+icon fillo
+cats Development;
+run foot -a vatra-fillo -T Fillo fillo

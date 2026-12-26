@@ -1,0 +1,6 @@
+name Turn off or restart
+note 
+id vatra-power
+icon power
+cats System;
+run :power

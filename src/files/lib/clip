@@ -1,0 +1,7 @@
+#!/bin/sh
+# Called by wl-paste whenever some text was copied. The last forty stay in memory until the computer is turned off
+case "$CLIPBOARD_STATE" in sensitive|nil|clear) exit 0 ;; esac
+grep -q '^clipboard-history 0' "$HOME/.config/orbit/settings" 2>/dev/null && { rm -rf "$XDG_RUNTIME_DIR/clips"; exit 0; }
+d=$XDG_RUNTIME_DIR/clips; umask 077; mkdir -p "$d"; t=$d/.new; head -c 60000 > "$t"; [ -s "$t" ] || exit 0
+for f in "$d"/*; do [ -f "$f" ] && cmp -s "$f" "$t" && rm -f "$f"; done
+mv "$t" "$d/$(date +%s%N)"; ls "$d" | head -n -40 | while read -r f; do rm -f "$d/$f"; done

@@ -1,0 +1,8 @@
+from g import *
+from vm import VM
+subprocess.run('cp --sparse=always /tmp/new.img /tmp/h3.img; rm -f /tmp/upd3.img; mke2fs -q -t ext4 -d out/update /tmp/upd3.img 400M',shell=True)
+A=['-device','ahci,id=h','-drive','if=none,id=a,format=raw,file=/tmp/h3.img','-device','ide-hd,drive=a,bus=h.0']; U=['-drive','if=none,id=u,format=raw,snapshot=on,file=/tmp/upd3.img','-device','ide-hd,drive=u,bus=h.1']
+K=lambda b:['-kernel',b+'/boot/orbit','-initrd',b+'/boot/first','-append','console=ttyS0 loglevel=4 orbit.serial orbit.disk']
+d=D(A+U+K('/tmp/u2b'),mem='3G',disk=False); print(d.sh('orb system | head -3; orb history | tail -3')); d.user('mkdir -p ~/.config/orbit; printf "theme 1\\naccent 3f9b6c\\nbind Super+b foot\\n" >> ~/.config/orbit/settings; echo mine > ~/Documents/mine.txt'); print(d.sh('printf "secret77\\n" | orbit-password --from-input; mkdir -p /tmp/u; mount -o ro /dev/sdb /tmp/u; orb system get /tmp/u 2>&1 | tail -5; sync; umount /tmp/u',300)); d.sh('sync'); d.stop()
+v=VM(A,mem='3G',size=(1600,900)); time.sleep(55); v.shot(S+'V-lock.png'); v.type('secret77\n'); time.sleep(5); v.shot(S+'V-in.png'); v.key('meta_l','comma'); time.sleep(3); v.shot(S+'V-set.png'); v.stop()
+d=D(A+K('out/iso'),mem='3G',disk=False,size=(1600,900)); r=d.sh('orb system | head -4; orb history | tail -4; cat /home/orbit/Documents/mine.txt; cat /home/orbit/.config/orbit/settings; cat /run/orbit/firewall; uname -v; find / -xdev -perm /6000 -type f 2>/dev/null; grep -c ignore_sss $(mount | grep -o "/run/orbit/data" | head -1)/boot/grub/grub.cfg; ls /run/orbit/data'); print(r); check('update 2 to 3 keeps all','mine' in r and '3f9b6c' in r and 'on' in r); d.stop(); d.pics=[S+x for x in('V-lock.png','V-in.png','V-set.png')]; d.sheet('V.jpg',2,1000)

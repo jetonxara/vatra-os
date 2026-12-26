@@ -1,0 +1,6 @@
+name Copies of your files
+note a way back
+id vatra-copies
+icon copies
+cats System;
+run vatra copies

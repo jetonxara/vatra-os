@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Editor
+Exec=vatra edit %f
+MimeType=text/plain;text/markdown;text/csv;application/json;text/x-python;text/x-csrc;text/javascript;text/css;application/x-shellscript;
+NoDisplay=true

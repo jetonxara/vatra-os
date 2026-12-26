@@ -1,0 +1,6 @@
+name Security
+note how safe is it
+id vatra-safety
+icon safe
+cats System;
+run :settings 12

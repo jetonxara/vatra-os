@@ -1,0 +1,24 @@
+[package]
+name = "orbit-core"
+version = "0.1.0"
+edition = "2021"
+description = "The init and the package system of Vatra OS"
+
+[dependencies]
+libc = "0.2"
+sha2 = { version = "0.10", features = ["asm"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[[bin]]
+name = "orbit-init"
+path = "src/bin/init.rs"
+
+[[bin]]
+name = "orb"
+path = "src/bin/orb.rs"

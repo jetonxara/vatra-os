@@ -1,0 +1,18 @@
+#!/bin/bash
+# How safe is this computer? Lines as in checkup: ok|note|bad, what, how it is, a word for the button, its command
+l() { printf '%s\t%s\t%s\t%s\t%s\n' "$1" "$2" "$3" "$4" "$5"; }
+O=$HOME/.config/orbit/settings; opt() { awk -v k="$1" '$1==k{v=$2}END{print v}' /etc/orbit/settings "$O" 2>/dev/null; }
+s=$(cat /run/orbit/firewall 2>/dev/null); n=$(grep -c '^allow ' /etc/vatra/firewall 2>/dev/null); case "$s" in
+on) [ "${n:-0}" -gt 0 ] && l ok "Firewall" "on, with $n opening$([ "$n" = 1 ] || echo s)" "Look" "vatra firewall" || l ok "Firewall" "on, nobody comes in from outside";; off) l bad "Firewall" "off. Every program that listens can be reached" "Turn on" "vatra firewall";; *) l bad "Firewall" "its rules could not be set" "Open" "vatra firewall";; esac
+orbit-check any && l ok "Password" "set" || l bad "Password" "None. Whoever sits here can change everything" "Set one" "vatra password"
+a=$(opt lock-after); [ "${a:-0}" -gt 0 ] && l ok "Locks by itself" "after $a minutes" || l note "Locks by itself" "Never" "Change" ":settings 5"
+w=$(tail -500 /run/orbit/guess-log 2>/dev/null | wc -l); if [ "$w" -gt 0 ]; then l "$([ "$w" -gt 5 ] && echo bad || echo note)" "Wrong passwords" "$w since the start, the last one at $(tail -1 /run/orbit/guess-log)"; else l ok "Wrong passwords" "none since the start"; fi
+p=$(ss -Htuln 2>/dev/null | awk '{a=$5; sub(/:[0-9]+$/, "", a); q=$5; sub(/.*:/, "", q); if (a !~ /^(127\.|\[::1\]|\[?::ffff:127)/ && !($1=="udp" && q==68)) s=s $1 " " q ", "} END{sub(/, $/, "", s); print s}'); if [ -z "$p" ]; then l ok "Programs that listen" "none"; else l "$([ "$s" = on ] && echo note || echo bad)" "Programs that listen" "$p$([ "$s" = on ] && echo '. The firewall stands before them')" "Open Monitor" "vatra monitor"; fi
+u=$(timeout 25 orb system --plain 2>/dev/null | awk -F'\t' '$1=="newer"{print $2; exit}'); [ -n "$u" ] && l bad "Updates of Vatra" "number $u is ready" "Show" "vatra store updates" || l ok "Updates of Vatra" "nothing newer is known"
+m=$(timeout 40 orb updates 2>/dev/null | grep -c ' -> '); [ "${m:-0}" -gt 0 ] && l bad "Updates of programs" "$m are ready" "Show" "vatra store updates" || l ok "Updates of programs" "nothing newer is known"
+if c=$(orb check 2>&1); then l ok "Files of the system" "every package is as it was made"; else l bad "Files of the system" "$(printf '%s' "$c" | tail -1 | cut -c1-120)" "Timeline" "vatra store history"; fi
+x=$(find /usr /home /etc /tmp -xdev -perm /6000 -type f ! -path /usr/bin/sudo ! -path /usr/bin/fusermount3 2>/dev/null | head -5 | tr '\n' ' '); [ -n "$x" ] && l bad "Programs that may do everything" "also: $x" || l ok "Programs that may do everything" "only sudo and the opener of the private folder"
+b=$(awk '$2=="on"' "$HOME/.config/orbit/boxes" 2>/dev/null | wc -l); l ok "Programs in a box" "$b" "Choose" "vatra boxes"
+case "$(/usr/lib/orbit/vault state)" in none) l note "Private folder" "There is none. It keeps files encrypted" "Make one" "vatra vault";; open) l note "Private folder" "open right now" "Close" "vatra vault";; *) l ok "Private folder" "closed" "Open" "vatra vault";; esac
+f=$(cat "$HOME/.config/orbit/copies" 2>/dev/null); [ -n "$f" ] && l ok "Copies of your files" "set up" || l note "Copies of your files" "There are none, and no way back after a mistake" "Set up" "vatra copies"
+l note "The disk" "not encrypted. Who takes it out can read it, except the private folder"

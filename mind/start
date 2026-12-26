@@ -1,0 +1,4 @@
+#!/bin/sh
+# The engine of the language model comes twice: for processors of the last ten years, and for older ones
+d=/usr/lib/orbit/mind; w=fast; for f in avx2 fma f16c bmi2; do grep -qw $f /proc/cpuinfo || w=slow; done
+exec nice -n 5 $d/mind-$w "$@"

@@ -1,0 +1,6 @@
+name Check this computer
+note finds what is wrong
+id vatra-checkup
+icon check
+cats System;
+run vatra checkup

@@ -1,0 +1,6 @@
+name Images
+note look at pictures
+id vatra-view
+icon image
+cats Graphics;
+run vatra view

@@ -1,0 +1,13 @@
+#!/bin/bash
+# The private folder: ~/Private, encrypted with a password of its own. gocryptfs does the work, the files lie in ~/.local/share/vatra/private
+C=$HOME/.local/share/vatra/private; P=$HOME/Private; die() { echo "err $1"; exit 1; }
+isopen() { grep -q " $(printf '%s' "$P" | sed 's/ /\\\\040/g') fuse.gocryptfs " /proc/mounts; }
+case "$1" in
+state) if [ ! -f "$C/gocryptfs.conf" ]; then echo none; elif isopen; then echo open; else echo closed; fi ;;
+make) [ -f "$C/gocryptfs.conf" ] && die "There is one already."; [ -d "$P" ] && [ -n "$(ls -A "$P")" ] && die "There is a folder Private with files in it. Move them away first."; mkdir -p "$C" "$P"; chmod 700 "$C" "$P"; IFS= read -r p; [ ${#p} -ge 8 ] || die "Eight characters at least."; printf '%s\n' "$p" | gocryptfs -q -init "$C" >/dev/null 2>&1 || die "It could not be made."; printf '%s\n' "$p" | gocryptfs -q "$C" "$P" >/dev/null 2>&1 || die "It was made, but could not be opened."; echo "ok Open" ;;
+open) [ -f "$C/gocryptfs.conf" ] || die "There is none yet."; isopen && { echo "ok Open"; exit 0; }; mkdir -p "$P"; chmod 700 "$P"; [ -n "$(ls -A "$P")" ] && die "The folder Private is not empty. Move what is in it away first."; IFS= read -r p; printf '%s\n' "$p" | gocryptfs -q "$C" "$P" >/dev/null 2>&1; r=$?; [ $r = 12 ] && die "That was not the password."; [ $r = 0 ] || die "It could not be opened."; echo "ok Open" ;;
+close) isopen || { echo "ok Closed"; exit 0; }; fusermount3 -u "$P" 2>/dev/null || die "A program still uses it. Close what is open there first."; echo "ok Closed" ;;
+password) isopen && die "Close it first."; IFS= read -r o; IFS= read -r n; [ ${#n} -ge 8 ] || die "Eight characters at least."; printf '%s\n%s\n' "$o" "$n" | gocryptfs -q -passwd "$C" >/dev/null 2>&1; r=$?; [ $r = 12 ] && die "The old password was wrong."; [ $r = 0 ] || die "It was not changed."; echo "ok Changed" ;;
+delete) isopen && { fusermount3 -u "$P" || die "A program still uses it."; }; rm -rf "$C"; rmdir "$P" 2>/dev/null; echo "ok Gone" ;;
+*) echo "vault state | open | close" ;;
+esac

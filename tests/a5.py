@@ -1,0 +1,5 @@
+from g import *
+d=D(['-drive','if=none,id=u,format=raw,snapshot=on,file=/tmp/md.img','-device','ahci,id=h','-device','ide-hd,drive=u,bus=h.0'],mem='4G',size=(1600,900))
+print(d.sh('mkdir -p /tmp/u; mount /dev/sda /tmp/u; mkdir -p /home/orbit/.local/share/vatra; cp /tmp/u/tiny.gguf /home/orbit/.local/share/vatra/mind.gguf; truncate -s 1117320736 /home/orbit/.local/share/vatra/mind.gguf; chown -R orbit:orbit /home/orbit/.local; ls -la /home/orbit/.local/share/vatra'))
+d.go('vatra ask',2.5); d.type('how do i cook rice\n'); time.sleep(3); d.pic('M-run'); time.sleep(3); d.click(*(lambda w:(w['x']+w['w']-60,w['y']+w['h']-36))(d.wins()['vatra-ask'])); time.sleep(3); d.pic('M-stop'); d.type('how do i install firefox\n'); time.sleep(1.5); d.pic('M-hand'); d.type('who won the world cup\n'); time.sleep(2.5); print(d.sh('ps aux | grep mind- | grep -v grep | cut -c1-160')); d.key('meta_l','q'); time.sleep(2); check('the engine ends with the window',not d.sh('pgrep mind-').strip())
+d.go('vatra ask --mind',2.5); d.pic('M-setup'); print(d.user('timeout 20 ask --free hello there | head -c 300')); d.stop(); d.sheet('M.jpg',2,1000); print(OK)

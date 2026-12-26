@@ -1,0 +1,30 @@
+#!/bin/bash
+# Copies of the person's own files, on another disk or in a folder shared with the computer around this one.
+# On a disk of Linux every copy is a folder one can walk through, and what did not change takes no room twice. Elsewhere it is one packed file.
+# copies places | copies list DIR | copies now [DIR] | copies back DIR NAME [PATH] | copies forget DIR NAME
+C="$HOME/.config/orbit/copies"; T="Vatra copies"; KEEP=10
+SKIP=(--exclude=./.cache --exclude=./Private --exclude=./.local/share/Trash --exclude=./.local/share/vatra/mind.gguf --exclude=./.local/share/vatra/mind.part "--exclude=./Vatra copies" "--exclude=./Brought back *" --exclude='*/cache2')
+die() { echo "err $*"; exit 1; }
+hard() { [ -z "$COPIES_PACK" ] || return 1; local a="$1/.vatra-try-$$" r=1; : > "$a" 2>/dev/null && ln "$a" "$a.2" 2>/dev/null && r=0; rm -f "$a" "$a.2"; return $r; }
+own() { [ "$(stat -c %d "$1" 2>/dev/null)" = "$(stat -c %d "$HOME")" ]; }
+case "$1" in
+places) for d in /run/media/orbit/* /mnt/*; do mountpoint -q "$d" 2>/dev/null || continue; [ -w "$d" ] || continue; printf '%s\t%s\t%s\n' "$d" "${d##*/}" "$(df -hP "$d" | awk 'NR==2{print $4 " free"}')"; done; p=$(cat "$C" 2>/dev/null); [ -n "$p" ] && [ ! -d "$p" ] && printf '%s\t%s\t%s\n' "$p" "${p##*/}" "not here now"; true;;
+list) d="$2/$T"; [ -d "$d" ] || exit 0; ls -1r "$d" | while read -r n; do case "$n" in *.tar.zst) printf '%s\t%s\tpacked\n' "$n" "$(du -h "$d/$n" | cut -f1)";; ????-??-??\ ????) printf '%s\t%s\tfolder\n' "$n" "";; esac; done;;
+now) p="${2:-$(cat "$C" 2>/dev/null)}"; [ -n "$p" ] || die "Choose a place for the copies first."; [ -d "$p" ] && [ -w "$p" ] || die "${p##*/} is not here. Connect it and try again."; own "$p" && die "This is the same disk as your files. If it breaks, both are gone. Choose another one."
+  exec 9> "${XDG_RUNTIME_DIR:-/tmp}/copies.lock"; flock -n 9 || die "A copy is being made already."
+  d="$p/$T"; mkdir -p "$d" || die "Nothing can be written there."; n=$(date '+%Y-%m-%d %H%M'); need=$(cd "$HOME" && tar -cf - "${SKIP[@]}" --ignore-failed-read . 2>/dev/null | wc -c); free=$(($(df -Pk "$p" | awk 'NR==2{print $4}') * 1024)); echo "say $((need / 1048576 + 1)) MB of files"
+  if hard "$d"; then
+    command -v rsync >/dev/null || die "rsync is missing."; last=$(ls -1d "$d"/????-??-??\ ???? 2>/dev/null | tail -1); [ "$last" = "$d/$n" ] && die "The last copy is from this minute."
+    [ -n "$last" ] || [ "$free" -gt "$need" ] || die "There is not enough room."; rm -rf "$d/.half"
+    rsync -a --delete ${last:+--link-dest="$last"} --exclude=/.cache "--exclude=/Brought back *" --exclude=/.local/share/Trash --exclude=/.local/share/vatra/mind.gguf --exclude=/.local/share/vatra/mind.part "$HOME/" "$d/.half/" 2>&1 | tail -2; [ "${PIPESTATUS[0]}" -eq 0 ] || [ "${PIPESTATUS[0]}" -eq 24 ] || { rm -rf "$d/.half"; die "The copy did not come to its end. The older ones are as they were."; }; mv "$d/.half" "$d/$n"
+  else
+    [ "$free" -gt $((need / 2 + 50000000)) ] || die "There is not enough room."; f="$d/.half"; rm -f "$f"
+    (cd "$HOME" && tar -cf - "${SKIP[@]}" --ignore-failed-read --warning=no-file-changed . 2>/dev/null; [ $? -lt 2 ]) | zstd -q -3 -T0 -f -o "$f" || { rm -f "$f"; die "The copy did not come to its end. The older ones are as they were."; }
+    echo "say Reading it once more"; tar --zstd -tf "$f" >/dev/null 2>&1 || { rm -f "$f"; die "The copy could not be read back, so it was thrown away."; }; mv "$f" "$d/$n.tar.zst"
+  fi
+  sync -f "$d" 2>/dev/null; ls -1d "$d"/????-??-??\ ????* 2>/dev/null | head -n -$KEEP | while read -r o; do rm -rf "$o"; done; echo "ok $n";;
+back) d="$2/$T/$3"; [ -e "$d" ] || die "This copy is not there any more."; o="$HOME/Brought back $(date '+%Y-%m-%d %H%M%S')"; mkdir "$o" || exit 1; w="${4:-.}"; w="${w#"$HOME"/}"; if [ -d "$d" ]; then cp -a "$d/$w" "$o/" 2>/dev/null || { rmdir "$o" 2>/dev/null; die "This is not in the copy."; }; else tar --zstd -xf "$d" -C "$o" "./${w#./}" 2>/dev/null || { [ "$w" = . ] && tar --zstd -xf "$d" -C "$o" || { rmdir "$o" 2>/dev/null; die "This is not in the copy."; }; }; fi; echo "ok $o";;
+forget) [ -n "$3" ] && [ "${3#*/}" = "$3" ] && rm -rf "${2:?}/$T/$3" && echo "ok";;
+quiet) r=$("$0" now 2>&1 | tail -1); case "$r" in ok*) :;; *) vatra notify "Your files were not copied" "${r#err }";; esac;;
+*) echo "copies places | list PLACE | now [PLACE] | back PLACE NAME [PATH]"; exit 1;;
+esac

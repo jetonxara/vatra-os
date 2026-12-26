@@ -1,0 +1,5 @@
+#!/bin/sh
+# Only when the machine was started with orbit.serial
+grep -qw orbit.serial /proc/cmdline || exec sleep infinity
+export TERM=dumb
+exec /bin/bash -il <>/dev/ttyS0 >&0 2>&1

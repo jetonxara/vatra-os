@@ -1,0 +1,6 @@
+name Notes
+note they save themselves
+id vatra-notes
+icon note
+cats Office;
+run vatra notes

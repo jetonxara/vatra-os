@@ -1,0 +1,6 @@
+name Go back
+note undo the last change of the system
+id vatra-back
+icon restart
+cats System;
+run vatra store history

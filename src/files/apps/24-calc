@@ -1,0 +1,6 @@
+name Calculator
+note with all its steps
+id vatra-calc
+icon calc
+cats Office;
+run vatra calc

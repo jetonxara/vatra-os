@@ -1,0 +1,3 @@
+from g import *
+d=D(['-nic','none'] if False else [],mem='3G'); d.key('esc'); d.sh('for c in /sys/class/net/*; do n=${c##*/}; [ -e $c/device ] && echo ${n} && echo 1 > $c/device/remove 2>/dev/null; [ -e $c/device/../remove ] && echo 1 > $c/device/../remove; done'); time.sleep(4); print(d.sh('ls /sys/class/net; orb add firefox; orb update; orb system'))
+d.user('pkill -f "vatra welcome"'); d.go('vatra store',3); d.pic('nn0'); d.key('esc'); d.go('pkill -f "vatra store"; vatra store updates',6); d.pic('nn1'); d.user('pkill -f "vatra store"'); d.go('vatra store show firefox',4); d.click(250,266); time.sleep(4); d.pic('nn2'); d.stop(); d.sheet('b2.jpg',2)

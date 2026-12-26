@@ -1,0 +1,4 @@
+#!/bin/sh
+# Programs ask with this for files and links to be opened. What opens what is chosen in Settings, Programs
+[ $# -ge 1 ] || { echo "xdg-open FILE or LINK" >&2; exit 1; }
+exec vatra open "$1"

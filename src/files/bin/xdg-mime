@@ -1,0 +1,9 @@
+#!/bin/sh
+# The part of xdg-mime that programs really use: which kind is it, who opens it, make this one open it
+L="${XDG_CONFIG_HOME:-$HOME/.config}/mimeapps.list"
+case "$1 $2" in
+	"query filetype") exec file -b --mime-type -- "$3" ;;
+	"query default") r=$(sed -n "s|^$3=\([^;]*\).*|\1|p" "$L" 2>/dev/null | head -1); [ -n "$r" ] || r=$(grep -lE "^MimeType=(.*;)?$3(;|\$)" /usr/share/applications/*.desktop 2>/dev/null | head -1); [ -n "$r" ] && echo "${r##*/}"; exit 0 ;;
+	"default "*) a=$2; shift 2; mkdir -p "${L%/*}"; for m; do { echo "[Default Applications]"; echo "$m=$a"; grep -vE "^(\[Default Applications\]|$m=)" "$L" 2>/dev/null; } > "$L.new" && mv "$L.new" "$L"; done ;;
+	*) echo "xdg-mime query filetype FILE, query default TYPE, default APP TYPE" >&2; exit 1 ;;
+esac

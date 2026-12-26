@@ -1,0 +1,6 @@
+name Lock
+note 
+id vatra-lock
+icon lock
+cats System;
+run :lock

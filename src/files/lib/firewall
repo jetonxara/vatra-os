@@ -1,0 +1,29 @@
+#!/bin/bash
+# Who may reach this computer from outside. Nobody, except for what stands in /etc/vatra/firewall:
+#   off                    lets everybody in
+#   allow tcp 22 Remote login
+# Answers to what this computer asked for always come in. What goes out is never held back.
+F=/etc/vatra/firewall; S=/run/orbit/firewall
+die() { echo "$1" >&2; exit 1; }
+rules() { # $1: 4 or 6
+	echo '*filter'; if grep -qx off $F 2>/dev/null; then printf ':INPUT ACCEPT [0:0]\n:FORWARD DROP [0:0]\n:OUTPUT ACCEPT [0:0]\nCOMMIT\n'; return; fi
+	printf ':INPUT DROP [0:0]\n:FORWARD DROP [0:0]\n:OUTPUT ACCEPT [0:0]\n-A INPUT -i lo -j ACCEPT\n-A INPUT -m conntrack --ctstate INVALID -j DROP\n-A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT\n'
+	if [ "$1" = 4 ]; then printf -- '-A INPUT -p icmp --icmp-type echo-request -j ACCEPT\n-A INPUT -p udp --sport 67 --dport 68 -j ACCEPT\n'; else printf -- '-A INPUT -p ipv6-icmp -j ACCEPT\n-A INPUT -p udp --dport 546 -d fe80::/10 -j ACCEPT\n'; fi
+	while read -r a p n _; do [ "$a" = allow ] && [[ $p = tcp || $p = udp ]] && good "$n" && echo "-A INPUT -p $p --dport $n -j ACCEPT"; done < <(cat $F 2>/dev/null); echo COMMIT
+}
+good() { [[ $1 =~ ^[0-9]{1,5}(:[0-9]{1,5})?$ ]] && [ "${1%:*}" -ge 1 ] && [ "${1#*:}" -le 65535 ] && [ "${1%:*}" -le "${1#*:}" ]; }
+put() { local bad=0; rules 4 | iptables-legacy-restore || bad=1; rules 6 | ip6tables-legacy-restore || bad=1; mkdir -p /run/orbit; if [ $bad = 1 ]; then echo broken; elif grep -qx off $F 2>/dev/null; then echo off; else echo on; fi > $S.new; chmod 644 $S.new; mv $S.new $S; [ $bad = 0 ]; }
+case "$1" in
+start) # these belong to it: small doors of the kernel that nobody needs open
+	for k in kernel/kptr_restrict=2 kernel/dmesg_restrict=1 kernel/yama/ptrace_scope=1 kernel/unprivileged_bpf_disabled=1 kernel/sysrq=16 dev/tty/legacy_tiocsti=0 dev/tty/ldisc_autoload=0 fs/protected_symlinks=1 fs/protected_hardlinks=1 fs/protected_fifos=2 fs/protected_regular=2 fs/suid_dumpable=0 \
+		net/ipv4/tcp_syncookies=1 net/ipv4/conf/all/rp_filter=1 net/ipv4/conf/all/accept_redirects=0 net/ipv4/conf/default/accept_redirects=0 net/ipv4/conf/all/secure_redirects=0 net/ipv4/conf/all/send_redirects=0 net/ipv4/conf/all/accept_source_route=0 net/ipv6/conf/all/accept_redirects=0 net/ipv6/conf/default/accept_redirects=0 net/ipv4/icmp_echo_ignore_broadcasts=1; do [ -w "/proc/sys/${k%%=*}" ] && echo "${k#*=}" > "/proc/sys/${k%%=*}" 2>/dev/null; done; put ;;
+list|"") s=$(cat $S 2>/dev/null); echo "state ${s:-unknown}"; grep '^allow ' $F 2>/dev/null; exit 0 ;;
+*) [ "$(id -u)" = 0 ] || die "Try: sudo firewall $*"; mkdir -p /etc/vatra; touch $F; T=$(mktemp /etc/vatra/.fw.XXXXXX) || exit 1; chmod 644 "$T"
+	case "$1" in
+	on) grep -vx off $F > "$T" ;;
+	off) { grep -vx off $F; echo off; } > "$T" ;;
+	allow) p=$2; n=${3//-/:}; [[ $p = tcp || $p = udp ]] && good "$n" || { rm -f "$T"; die "firewall allow tcp|udp PORT [NAME]"; }; w=$(printf '%s' "${*:4}" | tr -cd '[:alnum:] ._-' | cut -c1-40); { grep -v "^allow $p $n\( \|$\)" $F; echo "allow $p $n ${w:-Port $n}"; } > "$T" ;;
+	forget) grep -v "^allow $2 ${3//-/:}\( \|$\)" $F > "$T" ;;
+	*) rm -f "$T"; echo "firewall [list | on | off | allow tcp|udp PORT [NAME] | forget tcp|udp PORT]"; exit 1 ;;
+	esac; mv "$T" $F; put && echo "Done." || die "The rules could not be set." ;;
+esac
