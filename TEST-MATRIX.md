@@ -44,7 +44,20 @@ Not judged: the script itself pressed Escape in the terminal before typing. It w
 | `orb back --now` | passed. It restarts into the older state, so what is open closes |
 | Windows, X11 and GTK, files and editor once more (w1, w4, w5, w6) | passed |
 
-**Not done:** update 4 on the real VirtualBox machine. The language model, sound and shared folders were not touched and not tested again.
+**On the real machine** (VirtualBox 7.2, installed update 3, a snapshot taken first, scancodes from the on-screen keyboard of VirtualBox):
+
+| | Result |
+|---|---|
+| Update 3 to 4 from a shared folder, restart of the guest | passed, reports "Vatra OS 0.7, update 4" |
+| 584 files and settings compared by fingerprint | all the same |
+| 15 packages | only core and desktop changed, as they should |
+| Settings open, Terminal from the bar: prompt, `uname -a`, `ls`, `false`, `echo $?` | passed, without a click into the window |
+| Terminal and Editor in turn: the keys go to the marked window, the bar marks it | passed |
+| `orb check` | nothing to complain about |
+| Clock | **fault seen**: about a minute behind Windows. Not repaired |
+| `reboot` | does not exist. `sudo orb restart-machine`, or the menu |
+
+**Not tested again:** the language model and sound. They were not touched.
 
 ## Update 2
 
